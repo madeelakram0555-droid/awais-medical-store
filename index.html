@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWAIS MEDICAL STORE - Pharmacy Management System</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f7f6;
+      color: #1e293b;
+    }
+
+    /* Smooth tab & modal transitions */
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print-specific CSS: ONLY print the receipt modal content */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receipt-print-area,
+      #receipt-print-area * {
+        visibility: visible !important;
+      }
+      #receipt-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 80mm !important;
+        margin: 0 auto !important;
+        padding: 12px !important;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- LOGIN SCREEN OVERLAY -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-slate-100 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-8 fade-in">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shadow-sm mb-3 p-1.5">
+          <!-- Full HD Vector Pharmacy Logo -->
+          <svg class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Awais Medical Store Logo">
+            <defs>
+              <linearGradient id="logoGradLogin1" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0a4a4e" />
+                <stop offset="100%" stop-color="#1ca058" />
+              </linearGradient>
+              <linearGradient id="logoGradLogin2" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0d6945" />
+                <stop offset="100%" stop-color="#84cc16" />
+              </linearGradient>
+            </defs>
+            <!-- Top-Left Flowing Cross Half -->
+            <path d="M46 14 H66 Q71 14 71 19 V35 C71 58 53 72 30 72 H19 Q14 72 14 67 V47 Q14 42 19 42 H31 C40 42 41 37 41 29 V19 Q41 14 46 14 Z" fill="url(#logoGradLogin1)" />
+            <!-- Bottom-Right Flowing Cross Half -->
+            <path d="M74 106 H54 Q49 106 49 101 V85 C49 62 67 48 90 48 H101 Q106 48 106 53 V73 Q106 78 101 78 H89 C80 78 79 83 79 91 V101 Q79 106 74 106 Z" fill="url(#logoGradLogin2)" />
+          </svg>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-900">AWAIS MEDICAL STORE</h1>
+        <p class="text-xs text-slate-500 mt-1">Sign in to access the system</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label for="login-username" class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+          <input id="login-username" type="text" autocomplete="username" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 text-center">
+          Invalid username or password.
+        </p>
+
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 no-print"></div>
+
+  <!-- Top Header / Branding -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm p-1">
+              <!-- Full HD Vector Pharmacy Logo -->
+              <svg class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Awais Medical Store Logo">
+                <defs>
+                  <linearGradient id="logoGradHeader1" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0a4a4e" />
+                    <stop offset="100%" stop-color="#1ca058" />
+                  </linearGradient>
+                  <linearGradient id="logoGradHeader2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0d6945" />
+                    <stop offset="100%" stop-color="#84cc16" />
+                  </linearGradient>
+                </defs>
+                <!-- Top-Left Flowing Cross Half -->
+                <path d="M46 14 H66 Q71 14 71 19 V35 C71 58 53 72 30 72 H19 Q14 72 14 67 V47 Q14 42 19 42 H31 C40 42 41 37 41 29 V19 Q41 14 46 14 Z" fill="url(#logoGradHeader1)" />
+                <!-- Bottom-Right Flowing Cross Half -->
+                <path d="M74 106 H54 Q49 106 49 101 V85 C49 62 67 48 90 48 H101 Q106 48 106 53 V73 Q106 78 101 78 H89 C80 78 79 83 79 91 V101 Q79 106 74 106 Z" fill="url(#logoGradHeader2)" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                AWAIS MEDICAL STORE
+              </h1>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-slate-500">
+                <span class="inline-flex items-center gap-1 text-emerald-700">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Online
+                </span>
+                <span>•</span>
+                <span>Sunder Adda, Multan Road Lahore, Wattoo Colony</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Date on Mobile -->
+          <div class="md:hidden text-right text-xs text-slate-500 font-medium" id="mobile-date"></div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="Main Navigation">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Dashboard <kbd class="hidden xl:inline text-[10px] px-1 rounded bg-black/10">Alt+1</kbd>
+          </button>
+          <button onclick="switchTab('stock-in')" data-tab="stock-in" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Stock In <kbd class="hidden xl:inline text-[10px] px-1 rounded bg-black/10">Alt+2</kbd>
+          </button>
+          <button onclick="switchTab('dispense')" data-tab="dispense" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Dispense <kbd class="hidden xl:inline text-[10px] px-1 rounded bg-black/10">Alt+3</kbd>
+          </button>
+          <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            Inventory <kbd class="hidden xl:inline text-[10px] px-1 rounded bg-black/10">Alt+4</kbd>
+          </button>
+          <button onclick="switchTab('history')" data-tab="history" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            History <kbd class="hidden xl:inline text-[10px] px-1 rounded bg-black/10">Alt+5</kbd>
+          </button>
+          <button onclick="handleLogout()" class="ml-1 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            Logout
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+
+    <!-- 1. DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-section fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Store Overview</h2>
+          <p class="text-sm text-slate-500">Real-time pharmacy stock & billing summary.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="switchTab('stock-in')" class="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium transition shadow-sm">
+            + Stock In
+          </button>
+          <button onclick="switchTab('dispense')" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition shadow-sm">
+            + New Patient Bill
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Medicines</p>
+            <p id="kpi-total-medicines" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Stock Units</p>
+            <p id="kpi-total-units" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Low Stock Alerts (&le;10)</p>
+            <p id="kpi-low-stock" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Today's Sales (PKR)</p>
+            <p id="kpi-today-sales" class="text-2xl font-extrabold text-emerald-700 mt-1">Rs. 0</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+        </div>
+
+        <div onclick="requestPinUnlock('profit')" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between cursor-pointer hover:border-brand-400 transition" title="Click to unlock / lock profit">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Today's Profit</p>
+            <p id="kpi-today-profit" class="text-2xl font-extrabold text-purple-700 mt-1">••••</p>
+            <p id="kpi-profit-hint" class="text-[11px] font-medium text-slate-400 mt-0.5">Click &amp; enter PIN</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions & Low Stock Panels -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Sales -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Recent Patient Bills</h3>
+            <button onclick="switchTab('history')" class="text-xs font-semibold text-brand-600 hover:underline">View All</button>
+          </div>
+          <div id="dashboard-recent-sales" class="divide-y divide-slate-100 flex-1"></div>
+        </div>
+
+        <!-- Low Stock Items -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Low Stock / Out of Stock</h3>
+            <button onclick="switchTab('stock-in')" class="text-xs font-semibold text-brand-600 hover:underline">Restock Now</button>
+          </div>
+          <div id="dashboard-low-stock" class="divide-y divide-slate-100 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STOCK IN TAB -->
+    <section id="tab-stock-in" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Stock In (Purchase / Restock)</h2>
+        <p class="text-sm text-slate-500">Press <kbd class="px-1.5 py-0.5 text-xs bg-slate-200 rounded font-mono">Enter</kbd> in the last field to quickly add items to the queue.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Stock In Entry Form -->
+        <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            Medicine Details
+          </h3>
+          <form id="stock-in-form" class="space-y-3.5" onsubmit="return false;">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Medicine Name *</label>
+              <input id="si-name" list="existing-medicines-list" type="text" required placeholder="e.g. Panadol 500mg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              <datalist id="existing-medicines-list"></datalist>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Category / Form</label>
+                <select id="si-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm bg-white transition">
+                  <option value="Tablet">Tablet</option>
+                  <option value="Capsule">Capsule</option>
+                  <option value="Syrup">Syrup</option>
+                  <option value="Injection">Injection</option>
+                  <option value="Drops">Drops</option>
+                  <option value="Cream/Ointment">Cream/Ointment</option>
+                  <option value="Sachet">Sachet</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Batch / Expiry</label>
+                <input id="si-expiry" type="text" placeholder="e.g. 12/2027" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity *</label>
+                <input id="si-qty" type="number" min="1" required placeholder="50" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Purchase (Rs)</label>
+                <input id="si-purchase-price" type="number" min="0" step="0.01" placeholder="10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Sale Price *</label>
+                <input id="si-sale-price" type="number" min="0" step="0.01" required placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2">
+              <button type="button" onclick="addStockToQueue()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
+                + Add to Stock In Queue (Enter)
+              </button>
+              <button type="button" onclick="addSingleStockDirect()" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition">
+                Save This Item Directly to Inventory
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Stock In Queue Table -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900">Queued Stock In Items</h3>
+              <p class="text-xs text-slate-500" id="si-queue-count">0 items waiting to be saved</p>
+            </div>
+            <button onclick="confirmStockIn()" id="btn-confirm-stock-in" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition shadow-sm flex items-center gap-1.5" disabled>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Confirm Stock In
+            </button>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">Medicine</th>
+                  <th class="py-3 px-4 font-semibold">Category</th>
+                  <th class="py-3 px-4 font-semibold text-right">Qty</th>
+                  <th class="py-3 px-4 font-semibold text-right">Purchase</th>
+                  <th class="py-3 px-4 font-semibold text-right">Sale Price</th>
+                  <th class="py-3 px-4 font-semibold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="si-queue-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PATIENT DISPENSE / BILLING TAB -->
+    <section id="tab-dispense" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Patient Dispense / Billing</h2>
+          <p class="text-sm text-slate-500">Clicking <strong>Confirm & Print</strong> automatically deducts stock out and opens the receipt.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 rounded-xl text-sm font-semibold text-slate-700 shadow-sm">
+          <span>Invoice #:</span>
+          <span id="bill-invoice-no" class="text-brand-700 font-mono">INV-1001</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Medicine Entry -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Medicine Selector Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider text-slate-500">Add Medicine to Bill</h3>
+            <div class="relative">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Search Medicine (Name or Category)</label>
+              <input id="bill-med-search" type="text" autocomplete="off" placeholder="Type e.g. Panadol, Augmentin..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              <!-- Live Dropdown -->
+              <div id="bill-med-dropdown" class="hidden absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+
+            <!-- Selected Medicine Info Box -->
+            <div id="selected-med-info" class="hidden bg-brand-50 border border-brand-200 rounded-xl p-3 text-sm flex items-center justify-between">
+              <div>
+                <p id="sel-med-name" class="font-bold text-brand-900"></p>
+                <p class="text-xs text-brand-700"><span id="sel-med-cat"></span> • Available Stock: <strong id="sel-med-stock"></strong></p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-brand-700">Sale Price</p>
+                <p id="sel-med-price" class="font-extrabold text-brand-900"></p>
+              </div>
+            </div>
+
+            <div class="flex items-end gap-3">
+              <div class="w-32">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity</label>
+                <input id="bill-med-qty" type="number" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition font-semibold" />
+              </div>
+              <button type="button" onclick="addMedicineToBill()" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
+                + Add to Bill (Enter)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Current Bill / Cart -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Current Patient Bill</h3>
+            <button onclick="clearCurrentBill()" class="text-xs font-semibold text-rose-600 hover:underline">Clear Bill</button>
+          </div>
+
+          <div class="overflow-x-auto flex-1 min-h-[220px]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">Item</th>
+                  <th class="py-3 px-4 font-semibold text-center">Qty</th>
+                  <th class="py-3 px-4 font-semibold text-right">Unit Price</th>
+                  <th class="py-3 px-4 font-semibold text-right">Subtotal</th>
+                  <th class="py-3 px-4 font-semibold text-center">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="bill-cart-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Totals & Confirm Print Button -->
+          <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+            <div class="flex items-center justify-between text-sm text-slate-600">
+              <span>Subtotal</span>
+              <span id="bill-subtotal" class="font-semibold text-slate-900">Rs. 0.00</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-slate-600">
+              <label for="bill-discount">Discount (PKR)</label>
+              <input id="bill-discount" type="number" min="0" value="0" oninput="renderBillCart()" class="w-28 px-2.5 py-1 rounded-lg border border-slate-300 text-right font-semibold text-sm bg-white focus:border-brand-500 outline-none" />
+            </div>
+            <div class="flex items-center justify-between text-lg font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+              <span>Grand Total</span>
+              <span id="bill-grand-total" class="text-brand-700">Rs. 0.00</span>
+            </div>
+
+            <button onclick="confirmAndPrintBill()" id="btn-confirm-print" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-base transition shadow-md flex items-center justify-center gap-2 mt-2" disabled>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Confirm & Print Receipt (F9 / Ctrl+Enter)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STOCK INVENTORY TAB -->
+    <section id="tab-inventory" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Stock Inventory</h2>
+          <p class="text-sm text-slate-500">Manage all medicines, pricing, and current available quantities.</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input id="inv-search" type="text" oninput="renderInventory()" placeholder="Search medicine name or category..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-4 font-semibold">Medicine Name</th>
+                <th class="py-3.5 px-4 font-semibold">Category</th>
+                <th class="py-3.5 px-4 font-semibold">Expiry</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Stock Qty</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Sale Price</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Status</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SALES HISTORY TAB -->
+    <section id="tab-history" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Sales History</h2>
+          <p class="text-sm text-slate-500">All past patient bills and dispensed medicine records.</p>
+        </div>
+        <input id="history-search" type="text" oninput="renderSalesHistory()" placeholder="Search invoice # or patient..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition shadow-sm" />
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-4 font-semibold">Date & Time</th>
+                <th class="py-3.5 px-4 font-semibold">Invoice #</th>
+                <th class="py-3.5 px-4 font-semibold">Patient Name</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Items</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Total (PKR)</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- EDIT MEDICINE MODAL -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Edit Medicine</h3>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="edit-form" class="space-y-3.5" onsubmit="saveEditedMedicine(event)">
+        <input type="hidden" id="edit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Medicine Name</label>
+          <input id="edit-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+            <select id="edit-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm bg-white">
+              <option value="Tablet">Tablet</option>
+              <option value="Capsule">Capsule</option>
+              <option value="Syrup">Syrup</option>
+              <option value="Injection">Injection</option>
+              <option value="Drops">Drops</option>
+              <option value="Cream/Ointment">Cream/Ointment</option>
+              <option value="Sachet">Sachet</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Expiry</label>
+            <input id="edit-expiry" type="text" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Stock Qty</label>
+            <input id="edit-qty" type="number" min="0" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Sale Price (PKR)</label>
+            <input id="edit-sale-price" type="number" min="0" step="0.01" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="pt-3 flex gap-2 justify-end">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SECURITY PIN MODAL (111) -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full p-6 fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-slate-900" id="pin-modal-title">Enter Password</h3>
+        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="submitPinModal(event)" class="space-y-3">
+        <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm text-center tracking-widest font-bold" required />
+        <p id="pin-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-1.5 text-center">
+          Wrong password!
+        </p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closePinModal()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">Cancel</button>
+          <button type="submit" class="flex-1 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECEIPT PREVIEW MODAL (Printable Area) -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden fade-in">
+      <!-- Receipt Content for Printing -->
+      <div id="receipt-print-area" class="p-6 text-slate-900 font-mono text-xs leading-relaxed">
+        <div class="text-center border-b-2 border-dashed border-slate-300 pb-3 mb-3">
+          <div class="flex justify-center mb-1.5">
+            <!-- Full HD Vector Pharmacy Logo -->
+            <svg class="w-10 h-10" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Awais Medical Store Logo">
+              <defs>
+                <linearGradient id="logoGradRec1" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0a4a4e" />
+                  <stop offset="100%" stop-color="#1ca058" />
+                </linearGradient>
+                <linearGradient id="logoGradRec2" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0d6945" />
+                  <stop offset="100%" stop-color="#84cc16" />
+                </linearGradient>
+              </defs>
+              <!-- Top-Left Flowing Cross Half -->
+              <path d="M46 14 H66 Q71 14 71 19 V35 C71 58 53 72 30 72 H19 Q14 72 14 67 V47 Q14 42 19 42 H31 C40 42 41 37 41 29 V19 Q41 14 46 14 Z" fill="url(#logoGradRec1)" />
+              <!-- Bottom-Right Flowing Cross Half -->
+              <path d="M74 106 H54 Q49 106 49 101 V85 C49 62 67 48 90 48 H101 Q106 48 106 53 V73 Q106 78 101 78 H89 C80 78 79 83 79 91 V101 Q79 106 74 106 Z" fill="url(#logoGradRec2)" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-extrabold tracking-tight">AWAIS MEDICAL STORE</h2>
+          <p class="text-[11px] font-semibold text-slate-700">Sunder Adda, Multan Road Lahore, Wattoo Colony</p>
+          <p class="text-[11px] text-slate-600">Quality Medicines • Trusted Care</p>
+          <p class="text-[11px] text-slate-500 mt-1" id="rec-datetime"></p>
+        </div>
+
+        <div class="space-y-1 border-b border-dashed border-slate-300 pb-2.5 mb-2.5 text-[11px]">
+          <div class="flex justify-between">
+            <span>Invoice #:</span>
+            <span id="rec-invoice-no" class="font-bold"></span>
+          </div>
+        </div>
+
+        <table class="w-full text-[11px] mb-3">
+          <thead>
+            <tr class="border-b border-slate-300">
+              <th class="text-left py-1">Item</th>
+              <th class="text-center py-1">Qty</th>
+              <th class="text-right py-1">Rate</th>
+              <th class="text-right py-1">Amt</th>
+            </tr>
+          </thead>
+          <tbody id="rec-items-tbody" class="divide-y divide-dotted divide-slate-200"></tbody>
+        </table>
+
+        <div class="border-t-2 border-dashed border-slate-300 pt-2.5 space-y-1 text-[11px]">
+          <div class="flex justify-between">
+            <span>Subtotal:</span>
+            <span id="rec-subtotal"></span>
+          </div>
+          <div class="flex justify-between">
+            <span>Discount:</span>
+            <span id="rec-discount"></span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold pt-1 border-t border-slate-200">
+            <span>GRAND TOTAL:</span>
+            <span id="rec-total"></span>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 pt-3 border-t border-dashed border-slate-300 text-[11px] text-slate-600">
+          <p class="font-bold">Thank you! Get well soon.</p>
+          <p class="text-[10px] text-slate-400 mt-1">Software by AWAIS MEDICAL STORE</p>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons (Hidden on Print) -->
+      <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex gap-2 no-print">
+        <button onclick="window.print()" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print Receipt
+        </button>
+        <button onclick="closeReceiptModal()" class="py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Storage Keys
+    const STORAGE_AUTH_KEY = 'awais_medical_auth_v1';
+    const STORAGE_INV_KEY = 'awais_medical_inventory_v1';
+    const STORAGE_SALES_KEY = 'awais_medical_sales_v1';
+    const STORAGE_INV_COUNTER_KEY = 'awais_medical_inv_counter_v1';
+
+    // Exact Login Credentials
+    const VALID_USER = 'awais';
+    const VALID_PASS = '123';
+    const ADMIN_PIN = '111';
+
+    // Default sample medicines if first time opening
+    const defaultInventory = [
+      { id: 'med-1', name: 'Panadol 500mg', category: 'Tablet', expiry: '12/2027', qty: 120, purchasePrice: 3, salePrice: 5 },
+      { id: 'med-2', name: 'Augmentin 625mg', category: 'Tablet', expiry: '08/2027', qty: 45, purchasePrice: 35, salePrice: 45 },
+      { id: 'med-3', name: 'Arinac Forte', category: 'Tablet', expiry: '05/2027', qty: 8, purchasePrice: 12, salePrice: 16 },
+      { id: 'med-4', name: 'Risek 20mg', category: 'Capsule', expiry: '03/2028', qty: 65, purchasePrice: 20, salePrice: 28 },
+      { id: 'med-5', name: 'Flagyl 400mg', category: 'Tablet', expiry: '09/2027', qty: 90, purchasePrice: 4, salePrice: 6 },
+      { id: 'med-6', name: 'Disprin', category: 'Tablet', expiry: '01/2029', qty: 5, purchasePrice: 2, salePrice: 4 },
+      { id: 'med-7', name: 'Brufen Syrup', category: 'Syrup', expiry: '06/2027', qty: 18, purchasePrice: 120, salePrice: 150 },
+    ];
+
+    // Global State
+    let inventory = [];
+    let salesHistory = [];
+    let invoiceCounter = 1001;
+    let stockInQueue = [];
+    let currentBillCart = [];
+    let selectedBillMedicine = null;
+    let activeTab = 'dashboard';
+    let dropdownMatches = [];
+    let dropdownActiveIndex = -1;
+    let isProfitUnlocked = false;
+    let pendingPinAction = null;
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      updateDateDisplay();
+      setupKeyboardShortcuts();
+      setupLiveMedicineSearch();
+      checkAuthSession();
+      switchTab('dashboard');
+      refreshAllViews();
+    });
+
+    function checkAuthSession() {
+      const isLoggedIn = localStorage.getItem(STORAGE_AUTH_KEY) === 'true';
+      const loginScreen = document.getElementById('login-screen');
+      if (isLoggedIn) {
+        loginScreen.classList.add('hidden');
+      } else {
+        loginScreen.classList.remove('hidden');
+        setTimeout(() => document.getElementById('login-username')?.focus(), 50);
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value.trim();
+      const errorEl = document.getElementById('login-error');
+
+      if (user === VALID_USER && pass === VALID_PASS) {
+        localStorage.setItem(STORAGE_AUTH_KEY, 'true');
+        errorEl.classList.add('hidden');
+        document.getElementById('login-form').reset();
+        document.getElementById('login-screen').classList.add('hidden');
+        showToast('Welcome back!');
+      } else {
+        errorEl.classList.remove('hidden');
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-password').focus();
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('login-screen').classList.remove('hidden');
+      setTimeout(() => document.getElementById('login-username')?.focus(), 50);
+    }
+
+    function loadData() {
+      const savedInv = localStorage.getItem(STORAGE_INV_KEY);
+      if (savedInv) {
+        inventory = JSON.parse(savedInv);
+      } else {
+        inventory = JSON.parse(JSON.stringify(defaultInventory));
+        saveInventory();
+      }
+
+      const savedSales = localStorage.getItem(STORAGE_SALES_KEY);
+      salesHistory = savedSales ? JSON.parse(savedSales) : [];
+
+      const savedCounter = localStorage.getItem(STORAGE_INV_COUNTER_KEY);
+      invoiceCounter = savedCounter ? parseInt(savedCounter, 10) : 1001;
+    }
+
+    function saveInventory() {
+      localStorage.setItem(STORAGE_INV_KEY, JSON.stringify(inventory));
+    }
+
+    function saveSales() {
+      localStorage.setItem(STORAGE_SALES_KEY, JSON.stringify(salesHistory));
+      localStorage.setItem(STORAGE_INV_COUNTER_KEY, invoiceCounter.toString());
+    }
+
+    function updateDateDisplay() {
+      const now = new Date();
+      const str = now.toLocaleDateString('en-PK', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const el = document.getElementById('mobile-date');
+      if (el) el.textContent = str;
+    }
+
+    // Toast notification helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-slate-800';
+      toast.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 fade-in`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Tab Navigation
+    function switchTab(tabId, skipPin = false) {
+      if (!skipPin && (tabId === 'stock-in' || tabId === 'inventory')) {
+        requestPinUnlock(tabId);
+        return;
+      }
+
+      activeTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-brand-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+        }
+      });
+
+      refreshAllViews();
+
+      // Auto focus primary inputs for fast keyboard workflow
+      if (tabId === 'stock-in') {
+        setTimeout(() => document.getElementById('si-name').focus(), 50);
+      } else if (tabId === 'dispense') {
+        document.getElementById('bill-invoice-no').textContent = `INV-${invoiceCounter}`;
+        setTimeout(() => document.getElementById('bill-med-search').focus(), 50);
+      } else if (tabId === 'inventory') {
+        setTimeout(() => document.getElementById('inv-search').focus(), 50);
+      } else if (tabId === 'history') {
+        setTimeout(() => document.getElementById('history-search').focus(), 50);
+      }
+    }
+
+    function refreshAllViews() {
+      renderDashboard();
+      renderMedicineDatalist();
+      renderStockInQueue();
+      renderBillCart();
+      renderInventory();
+      renderSalesHistory();
+      document.getElementById('bill-invoice-no').textContent = `INV-${invoiceCounter}`;
+    }
+
+    // ==========================================
+    // 1. DASHBOARD
+    // ==========================================
+    function renderDashboard() {
+      const totalMeds = inventory.length;
+      const totalUnits = inventory.reduce((sum, m) => sum + (parseInt(m.qty, 10) || 0), 0);
+      const lowStockItems = inventory.filter(m => m.qty <= 10);
+
+      const todayStr = new Date().toLocaleDateString('en-PK');
+      const todaySales = salesHistory
+        .filter(s => new Date(s.timestamp).toLocaleDateString('en-PK') === todayStr)
+        .reduce((sum, s) => sum + s.grandTotal, 0);
+
+      const todayProfit = salesHistory
+        .filter(s => new Date(s.timestamp).toLocaleDateString('en-PK') === todayStr)
+        .reduce((sum, s) => {
+          if (typeof s.totalProfit === 'number') return sum + s.totalProfit;
+          const itemsProfit = (s.items || []).reduce((p, item) => {
+            const cost = item.purchasePrice || 0;
+            return p + ((item.unitPrice - cost) * item.qty);
+          }, 0);
+          return sum + (itemsProfit - (s.discount || 0));
+        }, 0);
+
+      document.getElementById('kpi-total-medicines').textContent = totalMeds;
+      document.getElementById('kpi-total-units').textContent = totalUnits.toLocaleString();
+      document.getElementById('kpi-low-stock').textContent = lowStockItems.length;
+      document.getElementById('kpi-today-sales').textContent = `Rs. ${todaySales.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+
+      const profitEl = document.getElementById('kpi-today-profit');
+      const profitHint = document.getElementById('kpi-profit-hint');
+      if (isProfitUnlocked) {
+        profitEl.textContent = `Rs. ${todayProfit.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+        profitHint.textContent = 'Unlocked (click to hide)';
+      } else {
+        profitEl.textContent = '••••';
+        profitHint.textContent = 'Click & enter PIN';
+      }
+
+      // Recent Sales
+      const recentContainer = document.getElementById('dashboard-recent-sales');
+      if (salesHistory.length === 0) {
+        recentContainer.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">No patient bills yet. Start dispensing!</div>`;
+      } else {
+        recentContainer.innerHTML = salesHistory.slice(0, 5).map(sale => `
+          <div class="px-5 py-3 flex items-center justify-between hover:bg-slate-50 transition">
+            <div>
+              <p class="text-sm font-semibold text-slate-900 font-mono text-brand-700">${sale.invoiceNo}</p>
+              <p class="text-xs text-slate-500">${new Date(sale.timestamp).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' })} • ${sale.items.length} item(s)</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-sm text-emerald-700">Rs. ${sale.grandTotal.toFixed(0)}</span>
+              <button onclick="openReceiptById('${sale.id}')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">Print</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Low Stock Panel
+      const lowContainer = document.getElementById('dashboard-low-stock');
+      if (lowStockItems.length === 0) {
+        lowContainer.innerHTML = `<div class="p-6 text-center text-sm text-emerald-600 font-medium">All medicines are well stocked!</div>`;
+      } else {
+        lowContainer.innerHTML = lowStockItems.slice(0, 6).map(m => `
+          <div class="px-5 py-3 flex items-center justify-between hover:bg-slate-50 transition">
+            <div>
+              <p class="text-sm font-semibold text-slate-900">${escapeHtml(m.name)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(m.category)} • Sale: Rs. ${m.salePrice}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${m.qty === 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">
+              ${m.qty === 0 ? 'Out of Stock' : m.qty + ' left'}
+            </span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==========================================
+    // 2. STOCK IN (Keyboard-driven)
+    // ==========================================
+    function renderMedicineDatalist() {
+      const dl = document.getElementById('existing-medicines-list');
+      dl.innerHTML = inventory.map(m => `<option value="${escapeHtml(m.name)}">`).join('');
+    }
+
+    function setupKeyboardShortcuts() {
+      // Global keyboard shortcuts (Alt+1..5 tabs, F9 / Ctrl+Enter confirm, Escape close modals)
+      document.addEventListener('keydown', (e) => {
+        // Ignore shortcuts when login screen is visible
+        const loginScreen = document.getElementById('login-screen');
+        if (loginScreen && !loginScreen.classList.contains('hidden')) return;
+
+        // Alt + 1..5 to switch tabs without mouse
+        if (e.altKey) {
+          const tabMap = { '1': 'dashboard', '2': 'stock-in', '3': 'dispense', '4': 'inventory', '5': 'history' };
+          if (tabMap[e.key]) {
+            e.preventDefault();
+            switchTab(tabMap[e.key]);
+            return;
+          }
+        }
+
+        // Escape closes open modals or dropdown
+        if (e.key === 'Escape') {
+          if (!document.getElementById('pin-modal').classList.contains('hidden')) {
+            closePinModal();
+          } else if (!document.getElementById('receipt-modal').classList.contains('hidden')) {
+            closeReceiptModal();
+          } else if (!document.getElementById('edit-modal').classList.contains('hidden')) {
+            closeEditModal();
+          } else {
+            document.getElementById('bill-med-dropdown').classList.add('hidden');
+          }
+          return;
+        }
+
+        // F9 or Ctrl+Enter to Confirm & Print (Dispense) or Confirm Stock In
+        if (e.key === 'F9' || (e.ctrlKey && e.key === 'Enter')) {
+          e.preventDefault();
+          if (activeTab === 'dispense') {
+            confirmAndPrintBill();
+          } else if (activeTab === 'stock-in') {
+            confirmStockIn();
+          }
+        }
+      });
+
+      // Enter navigation flow inside Stock In form
+      const siOrder = ['si-name', 'si-category', 'si-expiry', 'si-qty', 'si-purchase-price', 'si-sale-price'];
+      siOrder.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (idx < siOrder.length - 1) {
+              document.getElementById(siOrder[idx + 1]).focus();
+            } else {
+              addStockToQueue();
+            }
+          }
+        });
+      });
+
+      // Auto-fill category/price if selecting an existing medicine name in Stock In
+      document.getElementById('si-name').addEventListener('change', (e) => {
+        const match = inventory.find(m => m.name.toLowerCase() === e.target.value.trim().toLowerCase());
+        if (match) {
+          document.getElementById('si-category').value = match.category;
+          document.getElementById('si-expiry').value = match.expiry || '';
+          document.getElementById('si-purchase-price').value = match.purchasePrice || '';
+          document.getElementById('si-sale-price').value = match.salePrice;
+        }
+      });
+
+      // Pressing Enter in Patient Dispense Quantity adds to bill
+      document.getElementById('bill-med-qty').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addMedicineToBill();
+        }
+      });
+
+      // Pressing Enter in Discount jumps to Confirm & Print
+      document.getElementById('bill-discount').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          confirmAndPrintBill();
+        }
+      });
+    }
+
+    function readStockInForm() {
+      const name = document.getElementById('si-name').value.trim();
+      const category = document.getElementById('si-category').value;
+      const expiry = document.getElementById('si-expiry').value.trim();
+      const qty = parseInt(document.getElementById('si-qty').value, 10);
+      const purchasePrice = parseFloat(document.getElementById('si-purchase-price').value) || 0;
+      const salePrice = parseFloat(document.getElementById('si-sale-price').value);
+
+      if (!name) {
+        showToast('Please enter Medicine Name', 'error');
+        document.getElementById('si-name').focus();
+        return null;
+      }
+      if (!qty || qty <= 0) {
+        showToast('Please enter a valid Quantity', 'error');
+        document.getElementById('si-qty').focus();
+        return null;
+      }
+      if (isNaN(salePrice) || salePrice < 0) {
+        showToast('Please enter a valid Sale Price', 'error');
+        document.getElementById('si-sale-price').focus();
+        return null;
+      }
+
+      return { name, category, expiry, qty, purchasePrice, salePrice };
+    }
+
+    function clearStockInForm() {
+      document.getElementById('si-name').value = '';
+      document.getElementById('si-expiry').value = '';
+      document.getElementById('si-qty').value = '';
+      document.getElementById('si-purchase-price').value = '';
+      document.getElementById('si-sale-price').value = '';
+      document.getElementById('si-name').focus();
+    }
+
+    function addStockToQueue() {
+      const item = readStockInForm();
+      if (!item) return;
+      stockInQueue.push(item);
+      clearStockInForm();
+      renderStockInQueue();
+      showToast(`Added "${item.name}" to queue`, 'info');
+    }
+
+    function addSingleStockDirect() {
+      const item = readStockInForm();
+      if (!item) return;
+      applyStockInItem(item);
+      saveInventory();
+      clearStockInForm();
+      refreshAllViews();
+      showToast(`Stock updated for "${item.name}"!`);
+    }
+
+    function applyStockInItem(item) {
+      const existing = inventory.find(m => m.name.toLowerCase() === item.name.toLowerCase());
+      if (existing) {
+        existing.qty = parseInt(existing.qty, 10) + item.qty;
+        existing.category = item.category;
+        if (item.expiry) existing.expiry = item.expiry;
+        if (item.purchasePrice > 0) existing.purchasePrice = item.purchasePrice;
+        existing.salePrice = item.salePrice;
+      } else {
+        inventory.push({
+          id: 'med-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          name: item.name,
+          category: item.category,
+          expiry: item.expiry || 'N/A',
+          qty: item.qty,
+          purchasePrice: item.purchasePrice,
+          salePrice: item.salePrice
+        });
+      }
+    }
+
+    function confirmStockIn() {
+      if (stockInQueue.length === 0) return;
+      stockInQueue.forEach(item => applyStockInItem(item));
+      const count = stockInQueue.length;
+      stockInQueue = [];
+      saveInventory();
+      refreshAllViews();
+      showToast(`${count} item(s) confirmed & added to inventory!`);
+    }
+
+    function removeStockQueueItem(index) {
+      stockInQueue.splice(index, 1);
+      renderStockInQueue();
+    }
+
+    function renderStockInQueue() {
+      const tbody = document.getElementById('si-queue-tbody');
+      const countEl = document.getElementById('si-queue-count');
+      const btn = document.getElementById('btn-confirm-stock-in');
+
+      countEl.textContent = `${stockInQueue.length} item(s) waiting to be saved`;
+      btn.disabled = stockInQueue.length === 0;
+
+      if (stockInQueue.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">No items queued yet. Add medicines on the left form.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = stockInQueue.map((item, idx) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(item.category)}</td>
+          <td class="py-3 px-4 text-right font-bold text-brand-700">${item.qty}</td>
+          <td class="py-3 px-4 text-right text-slate-600">Rs. ${item.purchasePrice.toFixed(2)}</td>
+          <td class="py-3 px-4 text-right font-semibold text-slate-900">Rs. ${item.salePrice.toFixed(2)}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="removeStockQueueItem(${idx})" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition text-xs font-semibold">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // 3. PATIENT DISPENSE / BILLING
+    // ==========================================
+    function setupLiveMedicineSearch() {
+      const searchInput = document.getElementById('bill-med-search');
+      const dropdown = document.getElementById('bill-med-dropdown');
+
+      function renderDropdown() {
+        if (dropdownMatches.length === 0) {
+          dropdown.innerHTML = `<div class="p-3 text-xs text-slate-400 text-center">No matching medicine found.</div>`;
+        } else {
+          dropdown.innerHTML = dropdownMatches.map((m, idx) => `
+            <button type="button" data-idx="${idx}" onclick="selectMedicineForBill('${m.id}')" class="w-full text-left px-4 py-2.5 flex items-center justify-between transition ${idx === dropdownActiveIndex ? 'bg-brand-100 ring-1 ring-inset ring-brand-300' : 'hover:bg-brand-50'} ${m.qty <= 0 ? 'opacity-50' : ''}">
+              <div>
+                <p class="text-sm font-semibold text-slate-900">${escapeHtml(m.name)}</p>
+                <p class="text-xs text-slate-500">${escapeHtml(m.category)} • Stock: <strong class="${m.qty <= 10 ? 'text-amber-600' : 'text-emerald-600'}">${m.qty}</strong></p>
+              </div>
+              <span class="text-sm font-bold text-brand-700">Rs. ${m.salePrice}</span>
+            </button>
+          `).join('');
+          const activeBtn = dropdown.querySelector(`[data-idx="${dropdownActiveIndex}"]`);
+          if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+        }
+        dropdown.classList.remove('hidden');
+      }
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          dropdown.classList.add('hidden');
+          dropdownMatches = [];
+          dropdownActiveIndex = -1;
+          return;
+        }
+        dropdownMatches = inventory.filter(m =>
+          m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q)
+        );
+        dropdownActiveIndex = dropdownMatches.length > 0 ? 0 : -1;
+        renderDropdown();
+      });
+
+      // Full keyboard navigation (ArrowDown / ArrowUp / Enter) in search dropdown
+      searchInput.addEventListener('keydown', (e) => {
+        if (dropdown.classList.contains('hidden') || dropdownMatches.length === 0) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          dropdownActiveIndex = (dropdownActiveIndex + 1) % dropdownMatches.length;
+          renderDropdown();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          dropdownActiveIndex = (dropdownActiveIndex - 1 + dropdownMatches.length) % dropdownMatches.length;
+          renderDropdown();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = dropdownMatches[dropdownActiveIndex >= 0 ? dropdownActiveIndex : 0];
+          if (chosen) selectMedicineForBill(chosen.id);
+        }
+      });
+
+      // Hide dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+    }
+
+    function selectMedicineForBill(medId) {
+      const med = inventory.find(m => m.id === medId);
+      if (!med) return;
+      if (med.qty <= 0) {
+        showToast(`"${med.name}" is Out of Stock!`, 'error');
+        return;
+      }
+
+      selectedBillMedicine = med;
+      document.getElementById('bill-med-search').value = med.name;
+      document.getElementById('bill-med-dropdown').classList.add('hidden');
+
+      document.getElementById('selected-med-info').classList.remove('hidden');
+      document.getElementById('sel-med-name').textContent = med.name;
+      document.getElementById('sel-med-cat').textContent = med.category;
+      document.getElementById('sel-med-stock').textContent = med.qty;
+      document.getElementById('sel-med-price').textContent = `Rs. ${med.salePrice}`;
+
+      const qtyInput = document.getElementById('bill-med-qty');
+      qtyInput.value = 1;
+      qtyInput.max = med.qty;
+      qtyInput.focus();
+      qtyInput.select();
+    }
+
+    function addMedicineToBill() {
+      if (!selectedBillMedicine) {
+        showToast('Please select a medicine from search first', 'error');
+        document.getElementById('bill-med-search').focus();
+        return;
+      }
+
+      const qty = parseInt(document.getElementById('bill-med-qty').value, 10);
+      if (!qty || qty <= 0) {
+        showToast('Enter a valid quantity', 'error');
+        return;
+      }
+
+      // Calculate how much of this medicine is already in the cart
+      const existingInCart = currentBillCart.find(c => c.medId === selectedBillMedicine.id);
+      const alreadyQty = existingInCart ? existingInCart.qty : 0;
+
+      if (alreadyQty + qty > selectedBillMedicine.qty) {
+        showToast(`Only ${selectedBillMedicine.qty} available in stock!`, 'error');
+        return;
+      }
+
+      if (existingInCart) {
+        existingInCart.qty += qty;
+        existingInCart.subtotal = existingInCart.qty * existingInCart.unitPrice;
+      } else {
+        currentBillCart.push({
+          medId: selectedBillMedicine.id,
+          name: selectedBillMedicine.name,
+          qty: qty,
+          purchasePrice: parseFloat(selectedBillMedicine.purchasePrice) || 0,
+          unitPrice: selectedBillMedicine.salePrice,
+          subtotal: qty * selectedBillMedicine.salePrice
+        });
+      }
+
+      // Reset selector for next rapid entry
+      selectedBillMedicine = null;
+      document.getElementById('bill-med-search').value = '';
+      document.getElementById('bill-med-qty').value = 1;
+      document.getElementById('selected-med-info').classList.add('hidden');
+      document.getElementById('bill-med-search').focus();
+
+      renderBillCart();
+    }
+
+    function removeBillItem(index) {
+      currentBillCart.splice(index, 1);
+      renderBillCart();
+    }
+
+    function clearCurrentBill() {
+      currentBillCart = [];
+      document.getElementById('bill-discount').value = 0;
+      renderBillCart();
+    }
+
+    function renderBillCart() {
+      const tbody = document.getElementById('bill-cart-tbody');
+      const btn = document.getElementById('btn-confirm-print');
+
+      btn.disabled = currentBillCart.length === 0;
+
+      if (currentBillCart.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-12 text-center text-slate-400 text-sm">No medicines added to this bill yet.</td></tr>`;
+      } else {
+        tbody.innerHTML = currentBillCart.map((item, idx) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+            <td class="py-3 px-4 text-center font-bold text-slate-800">${item.qty}</td>
+            <td class="py-3 px-4 text-right text-slate-600">Rs. ${item.unitPrice.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-bold text-slate-900">Rs. ${item.subtotal.toFixed(2)}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="removeBillItem(${idx})" class="text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg text-xs font-semibold transition">&times;</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const subtotal = currentBillCart.reduce((sum, item) => sum + item.subtotal, 0);
+      const discount = Math.max(0, parseFloat(document.getElementById('bill-discount').value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+
+      document.getElementById('bill-subtotal').textContent = `Rs. ${subtotal.toFixed(2)}`;
+      document.getElementById('bill-grand-total').textContent = `Rs. ${grandTotal.toFixed(2)}`;
+    }
+
+    // CONFIRM & PRINT -> Immediately Deduct Stock Out + Save History + Open Printable Receipt
+    function confirmAndPrintBill() {
+      if (currentBillCart.length === 0) return;
+
+      // Double-check stock availability
+      for (const item of currentBillCart) {
+        const invMed = inventory.find(m => m.id === item.medId);
+        if (!invMed || invMed.qty < item.qty) {
+          showToast(`Insufficient stock for "${item.name}". Please adjust qty.`, 'error');
+          return;
+        }
+      }
+
+      // Deduct from stock (Stock Out)
+      currentBillCart.forEach(item => {
+        const invMed = inventory.find(m => m.id === item.medId);
+        if (invMed) {
+          invMed.qty -= item.qty;
+        }
+      });
+
+      const subtotal = currentBillCart.reduce((sum, item) => sum + item.subtotal, 0);
+      const discount = Math.max(0, parseFloat(document.getElementById('bill-discount').value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+      const totalCost = currentBillCart.reduce((sum, item) => sum + ((parseFloat(item.purchasePrice) || 0) * item.qty), 0);
+      const totalProfit = grandTotal - totalCost;
+
+      const saleRecord = {
+        id: 'sale-' + Date.now(),
+        invoiceNo: `INV-${invoiceCounter}`,
+        timestamp: new Date().toISOString(),
+        items: JSON.parse(JSON.stringify(currentBillCart)),
+        subtotal,
+        discount,
+        grandTotal,
+        totalProfit
+      };
+
+      invoiceCounter++;
+      salesHistory.unshift(saleRecord);
+
+      saveInventory();
+      saveSales();
+      clearCurrentBill();
+      refreshAllViews();
+
+      showToast(`Bill confirmed & stock deducted! (${saleRecord.invoiceNo})`);
+
+      // Open receipt preview & trigger print
+      showReceiptModal(saleRecord);
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    function showReceiptModal(sale) {
+      document.getElementById('rec-datetime').textContent = new Date(sale.timestamp).toLocaleString('en-PK', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+      document.getElementById('rec-invoice-no').textContent = sale.invoiceNo;
+
+      const itemsBody = document.getElementById('rec-items-tbody');
+      itemsBody.innerHTML = sale.items.map(i => `
+        <tr>
+          <td class="py-1.5 pr-1 font-medium">${escapeHtml(i.name)}</td>
+          <td class="py-1.5 text-center">${i.qty}</td>
+          <td class="py-1.5 text-right">${i.unitPrice.toFixed(0)}</td>
+          <td class="py-1.5 text-right font-semibold">${i.subtotal.toFixed(0)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('rec-subtotal').textContent = `Rs. ${sale.subtotal.toFixed(2)}`;
+      document.getElementById('rec-discount').textContent = `Rs. ${sale.discount.toFixed(2)}`;
+      document.getElementById('rec-total').textContent = `Rs. ${sale.grandTotal.toFixed(2)}`;
+
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function openReceiptById(saleId) {
+      const sale = salesHistory.find(s => s.id === saleId);
+      if (sale) showReceiptModal(sale);
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. STOCK INVENTORY
+    // ==========================================
+    function renderInventory() {
+      const q = (document.getElementById('inv-search')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('inventory-tbody');
+
+      const filtered = inventory.filter(m =>
+        m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">No medicines found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        let badge = '';
+        if (m.qty === 0) {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Out of Stock</span>`;
+        } else if (m.qty <= 10) {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Low Stock</span>`;
+        } else {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">In Stock</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(m.name)}</td>
+            <td class="py-3 px-4 text-slate-600">${escapeHtml(m.category)}</td>
+            <td class="py-3 px-4 text-slate-500 text-xs">${escapeHtml(m.expiry || 'N/A')}</td>
+            <td class="py-3 px-4 text-right font-bold text-slate-900">${m.qty}</td>
+            <td class="py-3 px-4 text-right font-semibold text-brand-700">Rs. ${parseFloat(m.salePrice).toFixed(2)}</td>
+            <td class="py-3 px-4 text-center">${badge}</td>
+            <td class="py-3 px-4 text-center space-x-1">
+              <button onclick="openEditModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Edit</button>
+              <button onclick="deleteMedicine('${m.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEditModal(id) {
+      const med = inventory.find(m => m.id === id);
+      if (!med) return;
+      document.getElementById('edit-id').value = med.id;
+      document.getElementById('edit-name').value = med.name;
+      document.getElementById('edit-category').value = med.category;
+      document.getElementById('edit-expiry').value = med.expiry || '';
+      document.getElementById('edit-qty').value = med.qty;
+      document.getElementById('edit-sale-price').value = med.salePrice;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function saveEditedMedicine(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const med = inventory.find(m => m.id === id);
+      if (!med) return;
+
+      med.name = document.getElementById('edit-name').value.trim();
+      med.category = document.getElementById('edit-category').value;
+      med.expiry = document.getElementById('edit-expiry').value.trim();
+      med.qty = parseInt(document.getElementById('edit-qty').value, 10) || 0;
+      med.salePrice = parseFloat(document.getElementById('edit-sale-price').value) || 0;
+
+      saveInventory();
+      closeEditModal();
+      refreshAllViews();
+      showToast(`Updated "${med.name}" successfully!`);
+    }
+
+    function deleteMedicine(id) {
+      const med = inventory.find(m => m.id === id);
+      if (!med) return;
+      inventory = inventory.filter(m => m.id !== id);
+      saveInventory();
+      refreshAllViews();
+      showToast(`Deleted "${med.name}" from inventory`, 'info');
+    }
+
+    // ==========================================
+    // 5. SALES HISTORY
+    // ==========================================
+    function renderSalesHistory() {
+      const q = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('history-tbody');
+
+      const filtered = salesHistory.filter(s =>
+        s.invoiceNo.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">No sales history found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(sale => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 text-slate-600 text-xs">${new Date(sale.timestamp).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' })}</td>
+          <td class="py-3 px-4 font-mono font-bold text-brand-700">${sale.invoiceNo}</td>
+          <td class="py-3 px-4 text-center text-slate-600">${sale.items.length}</td>
+          <td class="py-3 px-4 text-right font-bold text-emerald-700">Rs. ${sale.grandTotal.toFixed(2)}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="openReceiptById('${sale.id}')" class="px-3 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold transition">
+              View / Reprint
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Utility to prevent XSS
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ==========================================
+    // 6. SECURITY PIN MODAL (111)
+    // ==========================================
+    function requestPinUnlock(action) {
+      if (action === 'profit' && isProfitUnlocked) {
+        isProfitUnlocked = false;
+        renderDashboard();
+        showToast('Profit hidden', 'info');
+        return;
+      }
+      pendingPinAction = action;
+      const titleMap = {
+        'stock-in': 'Stock In Password',
+        'inventory': 'Inventory Password',
+        'profit': 'Profit Password'
+      };
+      document.getElementById('pin-modal-title').textContent = titleMap[action] || 'Enter Password';
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').classList.add('hidden');
+      document.getElementById('pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-input').focus(), 50);
+    }
+
+    function closePinModal() {
+      pendingPinAction = null;
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function submitPinModal(e) {
+      e.preventDefault();
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === ADMIN_PIN) {
+        const action = pendingPinAction;
+        closePinModal();
+        if (action === 'profit') {
+          isProfitUnlocked = true;
+          renderDashboard();
+          showToast('Today\'s Profit unlocked!');
+        } else if (action === 'stock-in' || action === 'inventory') {
+          switchTab(action, true);
+        }
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-input').focus();
+      }
+    }
+  </script>
+</body>
+</html>
