@@ -65,7 +65,7 @@
       background: #94a3b8;
     }
 
-    /* Print-specific CSS: ONLY print the receipt modal content */
+    /* Print-specific CSS: ONLY print the receipt modal content (80mm thermal) */
     @media print {
       body * {
         visibility: hidden !important;
@@ -100,7 +100,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-8 fade-in">
       <div class="flex flex-col items-center text-center mb-6">
         <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shadow-sm mb-3 p-1.5">
-          <!-- Full HD Vector Pharmacy Logo -->
+          <!-- Flowing Teal/Green Cross SVG Logo -->
           <svg class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Awais Medical Store Logo">
             <defs>
               <linearGradient id="logoGradLogin1" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -112,14 +112,12 @@
                 <stop offset="100%" stop-color="#84cc16" />
               </linearGradient>
             </defs>
-            <!-- Top-Left Flowing Cross Half -->
             <path d="M46 14 H66 Q71 14 71 19 V35 C71 58 53 72 30 72 H19 Q14 72 14 67 V47 Q14 42 19 42 H31 C40 42 41 37 41 29 V19 Q41 14 46 14 Z" fill="url(#logoGradLogin1)" />
-            <!-- Bottom-Right Flowing Cross Half -->
             <path d="M74 106 H54 Q49 106 49 101 V85 C49 62 67 48 90 48 H101 Q106 48 106 53 V73 Q106 78 101 78 H89 C80 78 79 83 79 91 V101 Q79 106 74 106 Z" fill="url(#logoGradLogin2)" />
           </svg>
         </div>
         <h1 class="text-xl font-extrabold tracking-tight text-slate-900">AWAIS MEDICAL STORE</h1>
-        <p class="text-xs text-slate-500 mt-1">Sign in to access the system</p>
+        <p class="text-xs text-slate-500 mt-1">Online • Sunder Adda, Multan Road Lahore, Wattoo Colony</p>
       </div>
 
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
@@ -129,7 +127,12 @@
         </div>
         <div>
           <label for="login-password" class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-          <input id="login-password" type="password" autocomplete="current-password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+          <div class="relative">
+            <input id="login-password" type="password" autocomplete="current-password" required class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-brand-600 transition" aria-label="Toggle password visibility">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
         </div>
 
         <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 text-center">
@@ -149,12 +152,12 @@
   <!-- Top Header / Branding -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3 gap-3">
         <!-- Brand Logo & Name -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm p-1">
-              <!-- Full HD Vector Pharmacy Logo -->
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm p-1 shrink-0">
+              <!-- Flowing Teal/Green Cross SVG Logo -->
               <svg class="w-full h-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Awais Medical Store Logo">
                 <defs>
                   <linearGradient id="logoGradHeader1" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -166,9 +169,7 @@
                     <stop offset="100%" stop-color="#84cc16" />
                   </linearGradient>
                 </defs>
-                <!-- Top-Left Flowing Cross Half -->
                 <path d="M46 14 H66 Q71 14 71 19 V35 C71 58 53 72 30 72 H19 Q14 72 14 67 V47 Q14 42 19 42 H31 C40 42 41 37 41 29 V19 Q41 14 46 14 Z" fill="url(#logoGradHeader1)" />
-                <!-- Bottom-Right Flowing Cross Half -->
                 <path d="M74 106 H54 Q49 106 49 101 V85 C49 62 67 48 90 48 H101 Q106 48 106 53 V73 Q106 78 101 78 H89 C80 78 79 83 79 91 V101 Q79 106 74 106 Z" fill="url(#logoGradHeader2)" />
               </svg>
             </div>
@@ -188,37 +189,45 @@
           </div>
 
           <!-- Quick Date on Mobile -->
-          <div class="lg:hidden text-right text-xs text-slate-500 font-medium" id="mobile-date"></div>
+          <div class="xl:hidden text-right text-xs text-slate-500 font-medium" id="mobile-date"></div>
         </div>
 
-        <!-- Navigation Tabs -->
-        <nav class="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0" aria-label="Main Navigation">
-          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <!-- Navigation Tabs (EXACT ORDER: Dashboard, Dispense, Stock In, Inventory, Catalog, History, Profit, Security) -->
+        <nav class="flex items-center gap-1 overflow-x-auto pb-1 xl:pb-0" aria-label="Main Navigation">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+1">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             Dashboard
           </button>
-          <button onclick="switchTab('stock-in')" data-tab="stock-in" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            Stock In
-          </button>
-          <button onclick="switchTab('dispense')" data-tab="dispense" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+3">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <button onclick="switchTab('dispense')" data-tab="dispense" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Dispense
           </button>
-          <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+4">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <button onclick="switchTab('stock-in')" data-tab="stock-in" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Stock In
+          </button>
+          <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+4">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             Inventory
           </button>
-          <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             Catalog
           </button>
-          <button onclick="switchTab('history')" data-tab="history" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5" title="Alt+6">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <button onclick="switchTab('history')" data-tab="history" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+6">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             History
           </button>
-          <button onclick="handleLogout()" class="ml-1 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <button onclick="switchTab('profit')" data-tab="profit" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+7">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            Profit
+          </button>
+          <button onclick="switchTab('security')" data-tab="security" class="nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1" title="Alt+8">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Security
+          </button>
+          <button onclick="handleLogout()" class="ml-1 px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1 text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
             Logout
           </button>
         </nav>
@@ -234,7 +243,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Store Overview</h2>
-          <p class="text-sm text-slate-500">Real-time pharmacy stock, catalog &amp; billing summary.</p>
+          <p class="text-sm text-slate-500">Real-time pharmacy stock, today's sales, profit &amp; low stock alerts.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="switchTab('catalog')" class="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium transition shadow-sm">
@@ -271,41 +280,42 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div onclick="switchTab('inventory')" class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex items-center justify-between cursor-pointer hover:border-amber-400 transition" title="View low stock items in Inventory">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Low Stock Alerts (&le;10)</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Low Stock Alerts (&le;10)</p>
             <p id="kpi-low-stock" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+            <p id="kpi-low-stock-hint" class="text-[11px] font-medium text-amber-600/80 mt-0.5">0 out of stock</p>
           </div>
           <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div onclick="switchTab('profit')" class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm flex items-center justify-between cursor-pointer hover:border-emerald-400 transition" title="Open Profit & Sales Report">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Today's Sales (PKR)</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Today's Sales (PKR)</p>
             <p id="kpi-today-sales" class="text-2xl font-extrabold text-emerald-700 mt-1">Rs. 0</p>
+            <p class="text-[11px] font-medium text-emerald-600/80 mt-0.5">Click for report</p>
           </div>
           <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
         </div>
 
-        <div onclick="requestPinUnlock('profit')" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between cursor-pointer hover:border-brand-400 transition" title="Click to unlock / lock profit">
+        <div onclick="handleDashboardProfitClick()" class="bg-white rounded-2xl p-5 border border-purple-200 shadow-sm flex items-center justify-between cursor-pointer hover:border-purple-400 transition" title="Click to unlock / lock Today's Profit">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Today's Profit</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-purple-700">Today's Profit (PKR)</p>
             <p id="kpi-today-profit" class="text-2xl font-extrabold text-purple-700 mt-1">••••</p>
-            <p id="kpi-profit-hint" class="text-[11px] font-medium text-slate-400 mt-0.5">Click &amp; enter PIN</p>
+            <p id="kpi-profit-hint" class="text-[11px] font-medium text-slate-400 mt-0.5">Click to unlock</p>
           </div>
           <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <svg id="kpi-profit-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
         </div>
       </div>
 
       <!-- Recent Transactions & Low Stock Panels -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Recent Sales -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <h3 class="font-bold text-slate-900">Recent Patient Bills</h3>
@@ -314,7 +324,6 @@
           <div id="dashboard-recent-sales" class="divide-y divide-slate-100 flex-1"></div>
         </div>
 
-        <!-- Low Stock Items -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <h3 class="font-bold text-slate-900">Low Stock / Out of Stock</h3>
@@ -325,117 +334,7 @@
       </div>
     </section>
 
-    <!-- 2. STOCK IN TAB -->
-    <section id="tab-stock-in" class="tab-section hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900">Stock In (Purchase / Restock)</h2>
-          <p class="text-sm text-slate-500">Press <kbd class="px-1.5 py-0.5 text-xs bg-slate-200 rounded font-mono">Enter</kbd> in the last field to quickly add items to the queue.</p>
-        </div>
-        <button onclick="switchTab('catalog')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-sm">
-          Browse Master Catalog &rarr;
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Stock In Entry Form -->
-        <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-            Medicine Details
-          </h3>
-          <form id="stock-in-form" class="space-y-3.5" onsubmit="return false;">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Medicine Name *</label>
-              <input id="si-name" list="existing-medicines-list" type="text" required placeholder="e.g. Panadol 500mg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
-              <datalist id="existing-medicines-list"></datalist>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Company / Manufacturer</label>
-              <input id="si-company" list="company-list" type="text" placeholder="e.g. GSK, Getz Pharma, Sami..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
-              <datalist id="company-list"></datalist>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Category / Form</label>
-                <select id="si-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm bg-white transition">
-                  <option value="Tablet">Tablet</option>
-                  <option value="Capsule">Capsule</option>
-                  <option value="Syrup">Syrup</option>
-                  <option value="Injection">Injection</option>
-                  <option value="Drops">Drops</option>
-                  <option value="Cream/Ointment">Cream/Ointment</option>
-                  <option value="Sachet">Sachet</option>
-                  <option value="Inhaler">Inhaler</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Batch / Expiry</label>
-                <input id="si-expiry" type="text" placeholder="e.g. 12/2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity *</label>
-                <input id="si-qty" type="number" min="1" required placeholder="50" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Purchase (Rs)</label>
-                <input id="si-purchase-price" type="number" min="0" step="0.01" placeholder="10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Sale Price *</label>
-                <input id="si-sale-price" type="number" min="0" step="0.01" required placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
-              </div>
-            </div>
-
-            <div class="pt-2 flex flex-col gap-2">
-              <button type="button" onclick="addStockToQueue()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
-                + Add to Stock In Queue (Enter)
-              </button>
-              <button type="button" onclick="addSingleStockDirect()" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition">
-                Save This Item Directly to Inventory
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Stock In Queue Table -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-slate-900">Queued Stock In Items</h3>
-              <p class="text-xs text-slate-500" id="si-queue-count">0 items waiting to be saved</p>
-            </div>
-            <button onclick="confirmStockIn()" id="btn-confirm-stock-in" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition shadow-sm flex items-center gap-1.5" disabled>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              Confirm Stock In
-            </button>
-          </div>
-          <div class="overflow-x-auto flex-1">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
-                  <th class="py-3 px-4 font-semibold">Medicine &amp; Company</th>
-                  <th class="py-3 px-4 font-semibold">Category</th>
-                  <th class="py-3 px-4 font-semibold text-right">Qty</th>
-                  <th class="py-3 px-4 font-semibold text-right">Purchase</th>
-                  <th class="py-3 px-4 font-semibold text-right">Sale Price</th>
-                  <th class="py-3 px-4 font-semibold text-center">Action</th>
-                </tr>
-              </thead>
-              <tbody id="si-queue-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PATIENT DISPENSE / BILLING TAB -->
+    <!-- 2. DISPENSE / PATIENT BILLING TAB (BEFORE Stock In) -->
     <section id="tab-dispense" class="tab-section hidden fade-in space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
@@ -451,11 +350,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left: Medicine Entry -->
         <div class="lg:col-span-5 space-y-5">
-          <!-- Medicine Selector Card -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
             <h3 class="font-bold text-slate-500 text-sm uppercase tracking-wider">Add Medicine to Bill</h3>
             <div class="relative">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Search Medicine (Name, Company or Category)</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Search Medicine (Name, Company, Formula or Category)</label>
               <input id="bill-med-search" type="text" autocomplete="off" placeholder="Type e.g. Panadol, GSK, Augmentin..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
               <!-- Live Dropdown -->
               <div id="bill-med-dropdown" class="hidden absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
@@ -531,6 +429,114 @@
       </div>
     </section>
 
+    <!-- 3. STOCK IN TAB -->
+    <section id="tab-stock-in" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Stock In (Purchase / Restock)</h2>
+          <p class="text-sm text-slate-500">Press <kbd class="px-1.5 py-0.5 text-xs bg-slate-200 rounded font-mono">Enter</kbd> in the last field to quickly add items to the queue.</p>
+        </div>
+        <button onclick="switchTab('catalog')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-sm">
+          Browse Master Catalog &rarr;
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            Medicine Details
+          </h3>
+          <form id="stock-in-form" class="space-y-3.5" onsubmit="return false;">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Medicine Name *</label>
+              <input id="si-name" list="existing-medicines-list" type="text" required placeholder="e.g. Panadol 500mg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              <datalist id="existing-medicines-list"></datalist>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Company / Manufacturer</label>
+              <input id="si-company" list="company-list" type="text" placeholder="e.g. GSK, Getz Pharma, Sami..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              <datalist id="company-list"></datalist>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Category / Form</label>
+                <select id="si-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm bg-white transition">
+                  <option value="Tablet">Tablet</option>
+                  <option value="Capsule">Capsule</option>
+                  <option value="Syrup">Syrup</option>
+                  <option value="Injection">Injection</option>
+                  <option value="Drops">Drops</option>
+                  <option value="Cream/Ointment">Cream/Ointment</option>
+                  <option value="Sachet">Sachet</option>
+                  <option value="Inhaler">Inhaler</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Batch / Expiry</label>
+                <input id="si-expiry" type="text" placeholder="e.g. 12/2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity *</label>
+                <input id="si-qty" type="number" min="1" required placeholder="50" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Purchase (Rs)</label>
+                <input id="si-purchase-price" type="number" min="0" step="0.01" placeholder="10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Sale Price *</label>
+                <input id="si-sale-price" type="number" min="0" step="0.01" required placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2">
+              <button type="button" onclick="addStockToQueue()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
+                + Add to Stock In Queue (Enter)
+              </button>
+              <button type="button" onclick="addSingleStockDirect()" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition">
+                Save This Item Directly to Inventory
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900">Queued Stock In Items</h3>
+              <p class="text-xs text-slate-500" id="si-queue-count">0 items waiting to be saved</p>
+            </div>
+            <button onclick="confirmStockIn()" id="btn-confirm-stock-in" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition shadow-sm flex items-center gap-1.5" disabled>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Confirm Stock In
+            </button>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">Medicine &amp; Company</th>
+                  <th class="py-3 px-4 font-semibold">Category</th>
+                  <th class="py-3 px-4 font-semibold text-right">Qty</th>
+                  <th class="py-3 px-4 font-semibold text-right">Purchase</th>
+                  <th class="py-3 px-4 font-semibold text-right">Sale Price</th>
+                  <th class="py-3 px-4 font-semibold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="si-queue-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. STOCK INVENTORY TAB -->
     <section id="tab-inventory" class="tab-section hidden fade-in space-y-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -583,7 +589,7 @@
         </div>
       </div>
 
-      <!-- Company Filter Pills (Horizontal Scroll) -->
+      <!-- Company Filter Pills -->
       <div id="cat-company-pills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
       <!-- Filter Bar -->
@@ -640,11 +646,11 @@
       </div>
     </section>
 
-    <!-- 6. SALES HISTORY TAB -->
+    <!-- 6. PATIENT HISTORY TAB (NO profit/cost columns) -->
     <section id="tab-history" class="tab-section hidden fade-in space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Sales History</h2>
+          <h2 class="text-xl font-bold text-slate-900">Patient History</h2>
           <p class="text-sm text-slate-500">All past patient bills and dispensed medicine records.</p>
         </div>
         <input id="history-search" type="text" oninput="renderSalesHistory()" placeholder="Search invoice #..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm transition shadow-sm" />
@@ -665,6 +671,122 @@
             <tbody id="history-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- 7. PROFIT TAB (Day-Wise, Specific Date, Monthly, Yearly) -->
+    <section id="tab-profit" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Sales &amp; Profit Report</h2>
+          <p class="text-sm text-slate-500">Analyze sales revenue, total cost, discount, and net profit by day, month, or year.</p>
+        </div>
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+          <select id="profit-filter-mode" onchange="onProfitFilterModeChange()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 focus:border-brand-500 outline-none">
+            <option value="all">All Time (Day-Wise)</option>
+            <option value="date">Specific Date</option>
+            <option value="month">Monthly</option>
+            <option value="year">Yearly</option>
+          </select>
+          <input type="date" id="profit-filter-date" onchange="renderProfit()" class="hidden px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-700 focus:border-brand-500 outline-none" />
+          <input type="month" id="profit-filter-month" onchange="renderProfit()" class="hidden px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-700 focus:border-brand-500 outline-none" />
+          <select id="profit-filter-year" onchange="renderProfit()" class="hidden px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:border-brand-500 outline-none"></select>
+          <button onclick="resetProfitFilter()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-semibold transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Profit Summary KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Sales (PKR)</p>
+          <p id="profit-total-sales" class="text-2xl font-extrabold text-slate-900 mt-1">Rs. 0.00</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Cost (PKR)</p>
+          <p id="profit-total-cost" class="text-2xl font-extrabold text-amber-600 mt-1">Rs. 0.00</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Net Profit (PKR)</p>
+          <p id="profit-net-profit" class="text-2xl font-extrabold text-emerald-600 mt-1">Rs. 0.00</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Bills / Invoices</p>
+          <p id="profit-total-bills" class="text-2xl font-extrabold text-brand-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Detailed Breakdown Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 id="profit-table-title" class="font-bold text-slate-900">Day-Wise Sales &amp; Profit Breakdown</h3>
+          <span id="profit-period-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200">All Time</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-4 font-semibold">Date / Period</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Invoices</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Total Sales</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Total Cost</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Discount</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Net Profit</th>
+              </tr>
+            </thead>
+            <tbody id="profit-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECURITY TAB (NO separate Admin password option!) -->
+    <section id="tab-security" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Security &amp; Passwords</h2>
+        <p class="text-sm text-slate-500">Manage app login credentials and individual tab lock toggles &amp; passwords. All password changes are performed here.</p>
+      </div>
+
+      <!-- Login Credentials Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+          App Login Credentials
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="sec-login-user" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Username</label>
+            <input type="text" id="sec-login-user" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none" />
+          </div>
+          <div>
+            <label for="sec-login-pass" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
+            <div class="relative">
+              <input type="password" id="sec-login-pass" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none" />
+              <button type="button" onclick="togglePasswordVisibility('sec-login-pass', this)" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-brand-600 transition" aria-label="Show or hide login password">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <button onclick="saveLoginCredentials()" class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition shadow-sm">
+              Save Login
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-Tab Lock & Password Cards (All 8 Tabs) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            Per-Tab Password &amp; Lock Settings
+          </h3>
+          <span class="text-xs text-slate-500">Toggle ON/OFF to lock or unlock any tab.</span>
+        </div>
+        <div id="security-tabs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
   </main>
@@ -724,7 +846,86 @@
     </div>
   </div>
 
-  <!-- SECURITY PIN MODAL (111) -->
+  <!-- EDIT BILL MODAL (History Tab) -->
+  <div id="edit-bill-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            Edit Patient Bill
+            <span id="eb-invoice-no" class="font-mono text-sm px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-800"></span>
+          </h3>
+          <p id="eb-datetime" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeEditBillModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div class="bg-brand-50/60 border border-brand-200 rounded-xl p-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-800">Add Medicine to This Bill</h4>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <input id="eb-med-search" type="text" autocomplete="off" placeholder="Search medicine name, company or formula..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
+              <div id="eb-med-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+            <div class="flex gap-2">
+              <input id="eb-med-qty" type="number" min="1" value="1" class="w-20 px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-brand-500 outline-none text-sm font-semibold text-center" />
+              <button type="button" onclick="addMedicineToEditBill()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold whitespace-nowrap transition shadow-sm">
+                + Add
+              </button>
+            </div>
+          </div>
+          <div id="eb-selected-info" class="hidden text-xs text-brand-800 flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-brand-200">
+            <span><strong id="eb-sel-name"></strong> • Avail. Stock (incl. current bill): <strong id="eb-sel-stock"></strong></span>
+            <span class="font-bold" id="eb-sel-price"></span>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-semibold">Medicine</th>
+                  <th class="py-2.5 px-3 font-semibold text-center">Qty</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Rate</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Subtotal</th>
+                  <th class="py-2.5 px-3 font-semibold text-center">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="eb-items-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Subtotal</span>
+            <span id="eb-subtotal" class="font-semibold text-slate-900">Rs. 0.00</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <label for="eb-discount" class="font-medium">Discount (PKR)</label>
+            <input id="eb-discount" type="number" min="0" value="0" oninput="renderEditBillTotals()" class="w-28 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-right font-semibold text-sm focus:border-brand-500 outline-none" />
+          </div>
+          <div class="flex items-center justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+            <span>Grand Total</span>
+            <span id="eb-grand-total" class="text-brand-700">Rs. 0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeEditBillModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition">
+          Cancel
+        </button>
+        <button type="button" onclick="saveEditedBill()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECURITY PIN UNLOCK MODAL (STRICTLY NO CHANGE PASSWORD BUTTON/FORM HERE) -->
   <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full p-6 fade-in">
       <div class="flex items-center justify-between mb-3">
@@ -732,7 +933,12 @@
         <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
       </div>
       <form onsubmit="submitPinModal(event)" class="space-y-3">
-        <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm text-center tracking-widest font-bold" required />
+        <div class="relative">
+          <input id="pin-input" type="password" autocomplete="off" placeholder="Enter password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm text-center tracking-widest font-bold" required />
+          <button type="button" onclick="togglePasswordVisibility('pin-input', this)" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-brand-600 transition" aria-label="Show or hide password">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </button>
+        </div>
         <p id="pin-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-1.5 text-center">
           Wrong password!
         </p>
@@ -744,14 +950,13 @@
     </div>
   </div>
 
-  <!-- RECEIPT PREVIEW MODAL (Printable Area) -->
+  <!-- RECEIPT PREVIEW MODAL (Printable 80mm Area) -->
   <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden fade-in">
-      <!-- Receipt Content for Printing -->
       <div id="receipt-print-area" class="p-6 text-slate-900 font-mono text-xs leading-relaxed">
         <div class="text-center border-b-2 border-dashed border-slate-300 pb-3 mb-3">
           <div class="flex justify-center mb-1.5">
-            <!-- Full HD Vector Pharmacy Logo -->
+            <!-- Flowing Teal/Green Cross SVG Logo -->
             <svg class="w-10 h-10" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Awais Medical Store Logo">
               <defs>
                 <linearGradient id="logoGradRec1" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -763,9 +968,7 @@
                   <stop offset="100%" stop-color="#84cc16" />
                 </linearGradient>
               </defs>
-              <!-- Top-Left Flowing Cross Half -->
               <path d="M46 14 H66 Q71 14 71 19 V35 C71 58 53 72 30 72 H19 Q14 72 14 67 V47 Q14 42 19 42 H31 C40 42 41 37 41 29 V19 Q41 14 46 14 Z" fill="url(#logoGradRec1)" />
-              <!-- Bottom-Right Flowing Cross Half -->
               <path d="M74 106 H54 Q49 106 49 101 V85 C49 62 67 48 90 48 H101 Q106 48 106 53 V73 Q106 78 101 78 H89 C80 78 79 83 79 91 V101 Q79 106 74 106 Z" fill="url(#logoGradRec2)" />
             </svg>
           </div>
@@ -815,7 +1018,6 @@
         </div>
       </div>
 
-      <!-- Modal Action Buttons (Hidden on Print) -->
       <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex gap-2 no-print">
         <button onclick="window.print()" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -832,23 +1034,54 @@
   <script>
     // Storage Keys
     const STORAGE_AUTH_KEY = 'awais_medical_auth_v1';
+    const STORAGE_SECURITY_KEY = 'awais_medical_security_v2';
     const STORAGE_INV_KEY = 'awais_medical_inventory_v2';
-    const LEGACY_STORAGE_INV_KEY = 'awais_medical_inventory_v1';
     const STORAGE_SALES_KEY = 'awais_medical_sales_v1';
     const STORAGE_INV_COUNTER_KEY = 'awais_medical_inv_counter_v1';
 
-    // Exact Login Credentials
-    const VALID_USER = 'awais';
-    const VALID_PASS = '123';
-    const ADMIN_PIN = '111';
+    // All 8 Lockable Tabs in exact navigation order
+    const LOCKABLE_TABS = [
+      { id: 'dashboard', label: 'Dashboard' },
+      { id: 'dispense', label: 'Dispense' },
+      { id: 'stock-in', label: 'Stock In' },
+      { id: 'inventory', label: 'Inventory' },
+      { id: 'catalog', label: 'Catalog' },
+      { id: 'history', label: 'History' },
+      { id: 'profit', label: 'Profit' },
+      { id: 'security', label: 'Security' }
+    ];
+
+    // Default Security Configuration (NO separate admin password)
+    const defaultSecurityConfig = {
+      loginUser: 'awais',
+      loginPass: '123',
+      tabLocks: {
+        'dashboard': false,
+        'dispense': false,
+        'stock-in': true,
+        'inventory': true,
+        'catalog': false,
+        'history': false,
+        'profit': true,
+        'security': true
+      },
+      tabPasswords: {
+        'dashboard': '111',
+        'dispense': '111',
+        'stock-in': '111',
+        'inventory': '111',
+        'catalog': '111',
+        'history': '111',
+        'profit': '111',
+        'security': '111'
+      }
+    };
 
     // =========================================================================
-    // MASSIVE COMPANY-BY-COMPANY MASTER MEDICINE CATALOG (350+ Medicines)
-    // All major dosage forms: Tab, Cap, Syrup/Susp, Inj, Drops, Cream, Sachet, Inhaler
-    // Rates are estimated reference PKR prices & editable anytime.
+    // MASTER MEDICINE CATALOG (Pakistan)
     // =========================================================================
     const MASTER_MEDICINE_CATALOG = [
-      // --- 1. GSK (GlaxoSmithKline Pakistan) ---
+      // --- GSK ---
       { name: 'Panadol 500mg Tab', formula: 'Paracetamol', company: 'GSK', category: 'Tablet', purchasePrice: 3.0, salePrice: 4.0 },
       { name: 'Panadol Extra Tab', formula: 'Paracetamol + Caffeine', company: 'GSK', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
       { name: 'Panadol CF Tab', formula: 'Paracetamol + Pseudoephedrine + CPM', company: 'GSK', category: 'Tablet', purchasePrice: 7.0, salePrice: 9.0 },
@@ -866,554 +1099,138 @@
       { name: 'Augmentin 1.2g Inj', formula: 'Amoxicillin + Clavulanate IV', company: 'GSK', category: 'Injection', purchasePrice: 310.0, salePrice: 385.0 },
       { name: 'Amoxil 250mg Cap', formula: 'Amoxicillin', company: 'GSK', category: 'Capsule', purchasePrice: 8.5, salePrice: 11.0 },
       { name: 'Amoxil 500mg Cap', formula: 'Amoxicillin', company: 'GSK', category: 'Capsule', purchasePrice: 13.0, salePrice: 17.0 },
-      { name: 'Amoxil 125mg Syrup', formula: 'Amoxicillin', company: 'GSK', category: 'Syrup', purchasePrice: 115.0, salePrice: 145.0 },
-      { name: 'Amoxil 250mg Syrup', formula: 'Amoxicillin', company: 'GSK', category: 'Syrup', purchasePrice: 175.0, salePrice: 220.0 },
       { name: 'Velosef 250mg Cap', formula: 'Cephradine', company: 'GSK', category: 'Capsule', purchasePrice: 16.0, salePrice: 21.0 },
       { name: 'Velosef 500mg Cap', formula: 'Cephradine', company: 'GSK', category: 'Capsule', purchasePrice: 26.0, salePrice: 34.0 },
-      { name: 'Velosef 125mg Syrup', formula: 'Cephradine', company: 'GSK', category: 'Syrup', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Velosef 250mg Syrup', formula: 'Cephradine', company: 'GSK', category: 'Syrup', purchasePrice: 230.0, salePrice: 285.0 },
-      { name: 'Velosef 500mg Inj', formula: 'Cephradine IV/IM', company: 'GSK', category: 'Injection', purchasePrice: 115.0, salePrice: 145.0 },
       { name: 'Velosef 1g Inj', formula: 'Cephradine IV/IM', company: 'GSK', category: 'Injection', purchasePrice: 195.0, salePrice: 245.0 },
-      { name: 'Zantac 150mg Tab', formula: 'Ranitidine', company: 'GSK', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Zantac 50mg Inj', formula: 'Ranitidine IV/IM', company: 'GSK', category: 'Injection', purchasePrice: 32.0, salePrice: 42.0 },
-      { name: 'Piriton 4mg Tab', formula: 'Chlorpheniramine Maleate', company: 'GSK', category: 'Tablet', purchasePrice: 2.0, salePrice: 3.0 },
-      { name: 'Piriton Syrup', formula: 'Chlorpheniramine Maleate', company: 'GSK', category: 'Syrup', purchasePrice: 85.0, salePrice: 108.0 },
-      { name: 'Betnovate Cream', formula: 'Betamethasone', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 110.0, salePrice: 138.0 },
       { name: 'Betnovate-N Cream', formula: 'Betamethasone + Neomycin', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Betnovate-GM Cream', formula: 'Betamethasone + Gentamicin + Miconazole', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Dermovate Cream', formula: 'Clobetasol Propionate', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 155.0, salePrice: 192.0 },
-      { name: 'Dermovate Ointment', formula: 'Clobetasol Propionate', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 155.0, salePrice: 192.0 },
       { name: 'Polyfax Ointment', formula: 'Polymyxin B + Bacitracin', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 135.0, salePrice: 168.0 },
-      { name: 'Polyfax Plus Ointment', formula: 'Polymyxin B + Bacitracin + Lidocaine', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 148.0, salePrice: 185.0 },
       { name: 'Ventolin Inhaler', formula: 'Salbutamol', company: 'GSK', category: 'Inhaler', purchasePrice: 420.0, salePrice: 510.0 },
-      { name: 'Ventolin Syrup', formula: 'Salbutamol', company: 'GSK', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Ventolin Nebules', formula: 'Salbutamol Nebulizer', company: 'GSK', category: 'Inhaler', purchasePrice: 38.0, salePrice: 48.0 },
       { name: 'Seretide Inhaler', formula: 'Salmeterol + Fluticasone', company: 'GSK', category: 'Inhaler', purchasePrice: 1550.0, salePrice: 1850.0 },
-      { name: 'Voltral 50mg Tab', formula: 'Diclofenac Sodium', company: 'GSK', category: 'Tablet', purchasePrice: 10.0, salePrice: 13.0 },
-      { name: 'Voltral 75mg Inj', formula: 'Diclofenac Sodium', company: 'GSK', category: 'Injection', purchasePrice: 40.0, salePrice: 52.0 },
-      { name: 'Voltral Gel 20g', formula: 'Diclofenac Diethylamine', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Actifed Tab', formula: 'Triprolidine + Pseudoephedrine', company: 'GSK', category: 'Tablet', purchasePrice: 5.5, salePrice: 7.5 },
-      { name: 'Actifed-P Syrup', formula: 'Cold & Flu Relief', company: 'GSK', category: 'Syrup', purchasePrice: 120.0, salePrice: 150.0 },
-      { name: 'Actifed-DM Syrup', formula: 'Cough Suppressant', company: 'GSK', category: 'Syrup', purchasePrice: 125.0, salePrice: 155.0 },
+      { name: 'Cac 1000 Plus Tab', formula: 'Calcium + Vit C + Vit D', company: 'GSK', category: 'Tablet', purchasePrice: 26.0, salePrice: 34.0 },
 
-      // --- 2. Getz Pharma ---
+      // --- Getz Pharma ---
       { name: 'Risek 20mg Cap', formula: 'Omeprazole', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 20.0, salePrice: 26.0 },
       { name: 'Risek 40mg Cap', formula: 'Omeprazole', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Risek Insta Sachet 20mg', formula: 'Omeprazole + Sodium Bicarbonate', company: 'Getz Pharma', category: 'Sachet', purchasePrice: 32.0, salePrice: 40.0 },
       { name: 'Risek Insta Sachet 40mg', formula: 'Omeprazole + Sodium Bicarbonate', company: 'Getz Pharma', category: 'Sachet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Risek 40mg Inj', formula: 'Omeprazole IV', company: 'Getz Pharma', category: 'Injection', purchasePrice: 280.0, salePrice: 345.0 },
-      { name: 'Leflox 250mg Tab', formula: 'Levofloxacin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
       { name: 'Leflox 500mg Tab', formula: 'Levofloxacin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 34.0, salePrice: 44.0 },
-      { name: 'Leflox 500mg IV Inj', formula: 'Levofloxacin IV Infusion', company: 'Getz Pharma', category: 'Injection', purchasePrice: 340.0, salePrice: 420.0 },
-      { name: 'Claritek 250mg Tab', formula: 'Clarithromycin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
       { name: 'Claritek 500mg Tab', formula: 'Clarithromycin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 68.0, salePrice: 85.0 },
-      { name: 'Claritek 125mg Syrup', formula: 'Clarithromycin', company: 'Getz Pharma', category: 'Syrup', purchasePrice: 225.0, salePrice: 280.0 },
-      { name: 'Claritek 250mg Syrup', formula: 'Clarithromycin', company: 'Getz Pharma', category: 'Syrup', purchasePrice: 345.0, salePrice: 425.0 },
       { name: 'Cefiget 400mg Cap', formula: 'Cefixime', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 78.0, salePrice: 98.0 },
-      { name: 'Cefiget 100mg Syrup', formula: 'Cefixime', company: 'Getz Pharma', category: 'Syrup', purchasePrice: 235.0, salePrice: 290.0 },
-      { name: 'Cefiget 200mg Syrup', formula: 'Cefixime DS', company: 'Getz Pharma', category: 'Syrup', purchasePrice: 365.0, salePrice: 450.0 },
-      { name: 'Azomax 250mg Cap', formula: 'Azithromycin', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 32.0, salePrice: 40.0 },
       { name: 'Azomax 500mg Tab', formula: 'Azithromycin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 45.0, salePrice: 58.0 },
       { name: 'Azomax 200mg Syrup', formula: 'Azithromycin', company: 'Getz Pharma', category: 'Syrup', purchasePrice: 260.0, salePrice: 320.0 },
-      { name: 'Xorimax 250mg Tab', formula: 'Cefuroxime', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Xorimax 500mg Tab', formula: 'Cefuroxime', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 64.0, salePrice: 80.0 },
-      { name: 'Montiget 4mg Sachet', formula: 'Montelukast', company: 'Getz Pharma', category: 'Sachet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Montiget 5mg Tab', formula: 'Montelukast Chewable', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
       { name: 'Montiget 10mg Tab', formula: 'Montelukast', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 26.0, salePrice: 33.0 },
       { name: 'Sofvasc 5mg Tab', formula: 'Amlodipine', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Sofvasc 10mg Tab', formula: 'Amlodipine', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Rovista 5mg Tab', formula: 'Rosuvastatin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 15.0, salePrice: 19.0 },
       { name: 'Rovista 10mg Tab', formula: 'Rosuvastatin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Rovista 20mg Tab', formula: 'Rosuvastatin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 34.0, salePrice: 44.0 },
-      { name: 'Lipiget 10mg Tab', formula: 'Atorvastatin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
       { name: 'Lipiget 20mg Tab', formula: 'Atorvastatin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 24.0, salePrice: 31.0 },
-      { name: 'Lipiget 40mg Tab', formula: 'Atorvastatin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Getryl 1mg Tab', formula: 'Glimepiride', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 8.5, salePrice: 11.0 },
       { name: 'Getryl 2mg Tab', formula: 'Glimepiride', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 12.0, salePrice: 15.5 },
-      { name: 'Getryl 3mg Tab', formula: 'Glimepiride', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 15.0, salePrice: 19.5 },
-      { name: 'Getryl 4mg Tab', formula: 'Glimepiride', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Getz Metformin 500mg Tab', formula: 'Metformin', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
-      { name: 'Gabica 50mg Cap', formula: 'Pregabalin', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 18.0, salePrice: 23.0 },
       { name: 'Gabica 75mg Cap', formula: 'Pregabalin', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 24.0, salePrice: 31.0 },
-      { name: 'Gabica 100mg Cap', formula: 'Pregabalin', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Gabica 150mg Cap', formula: 'Pregabalin', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Nexum 20mg Cap', formula: 'Esomeprazole', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 26.0, salePrice: 34.0 },
       { name: 'Nexum 40mg Cap', formula: 'Esomeprazole', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 40.0, salePrice: 50.0 },
-      { name: 'Nexum 40mg Inj', formula: 'Esomeprazole IV', company: 'Getz Pharma', category: 'Injection', purchasePrice: 340.0, salePrice: 420.0 },
-      { name: 'Aerokast 10mg Tab', formula: 'Montelukast', company: 'Getz Pharma', category: 'Tablet', purchasePrice: 24.0, salePrice: 30.0 },
-      { name: 'Ferosoft Inj', formula: 'Iron Sucrose IV', company: 'Getz Pharma', category: 'Injection', purchasePrice: 320.0, salePrice: 395.0 },
 
-      // --- 3. Sami Pharma ---
-      { name: 'Novidat 250mg Tab', formula: 'Ciprofloxacin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
+      // --- Sami Pharma ---
       { name: 'Novidat 500mg Tab', formula: 'Ciprofloxacin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Novidat 200mg IV Inj', formula: 'Ciprofloxacin IV', company: 'Sami Pharma', category: 'Injection', purchasePrice: 195.0, salePrice: 245.0 },
-      { name: 'Clarix 250mg Tab', formula: 'Clarithromycin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 34.0, salePrice: 44.0 },
-      { name: 'Clarix 500mg Tab', formula: 'Clarithromycin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 62.0, salePrice: 78.0 },
-      { name: 'Clarix Syrup', formula: 'Clarithromycin', company: 'Sami Pharma', category: 'Syrup', purchasePrice: 220.0, salePrice: 275.0 },
       { name: 'Cefspan 400mg Cap', formula: 'Cefixime', company: 'Sami Pharma', category: 'Capsule', purchasePrice: 82.0, salePrice: 105.0 },
-      { name: 'Cefspan 100mg Syrup', formula: 'Cefixime', company: 'Sami Pharma', category: 'Syrup', purchasePrice: 240.0, salePrice: 295.0 },
-      { name: 'Cefspan 200mg Syrup', formula: 'Cefixime DS', company: 'Sami Pharma', category: 'Syrup', purchasePrice: 375.0, salePrice: 460.0 },
-      { name: 'Oxidil 250mg Inj', formula: 'Ceftriaxone IV/IM', company: 'Sami Pharma', category: 'Injection', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Oxidil 500mg Inj', formula: 'Ceftriaxone IV/IM', company: 'Sami Pharma', category: 'Injection', purchasePrice: 215.0, salePrice: 268.0 },
       { name: 'Oxidil 1g Inj', formula: 'Ceftriaxone IV/IM', company: 'Sami Pharma', category: 'Injection', purchasePrice: 340.0, salePrice: 420.0 },
-      { name: 'Oxidil 2g Inj', formula: 'Ceftriaxone IV', company: 'Sami Pharma', category: 'Injection', purchasePrice: 540.0, salePrice: 665.0 },
-      { name: 'Klavoxin 625mg Tab', formula: 'Amoxicillin + Clavulanate', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Sita-Met 50/500 Tab', formula: 'Sitagliptin + Metformin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Sita-Met 50/1000 Tab', formula: 'Sitagliptin + Metformin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 34.0, salePrice: 43.0 },
-      { name: 'Rosu-S 10mg Tab', formula: 'Rosuvastatin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Rosu-S 20mg Tab', formula: 'Rosuvastatin', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Esokast 20mg Cap', formula: 'Esomeprazole', company: 'Sami Pharma', category: 'Capsule', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Esokast 40mg Cap', formula: 'Esomeprazole', company: 'Sami Pharma', category: 'Capsule', purchasePrice: 34.0, salePrice: 42.0 },
-      { name: 'Citanew 5mg Tab', formula: 'Escitalopram', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Citanew 10mg Tab', formula: 'Escitalopram', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Fexet 60mg Tab', formula: 'Fexofenadine', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
       { name: 'Fexet 120mg Tab', formula: 'Fexofenadine', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Fexet 180mg Tab', formula: 'Fexofenadine', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Fexet-D Tab', formula: 'Fexofenadine + Pseudoephedrine', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 26.0, salePrice: 33.0 },
-      { name: 'Fexet Syrup', formula: 'Fexofenadine', company: 'Sami Pharma', category: 'Syrup', purchasePrice: 185.0, salePrice: 230.0 },
-      { name: 'Synflex 275mg Tab', formula: 'Naproxen Sodium', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
       { name: 'Synflex 550mg Tab', formula: 'Naproxen Sodium', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
       { name: 'Voren 50mg Tab', formula: 'Diclofenac Sodium', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Voren 75mg Tab', formula: 'Diclofenac Sodium SR', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
       { name: 'Voren 75mg Inj', formula: 'Diclofenac Sodium IM', company: 'Sami Pharma', category: 'Injection', purchasePrice: 38.0, salePrice: 50.0 },
-      { name: 'Voren Gel 20g', formula: 'Diclofenac Emulgel', company: 'Sami Pharma', category: 'Cream/Ointment', purchasePrice: 185.0, salePrice: 230.0 },
       { name: 'Sunny D 200000 IU Cap', formula: 'Vitamin D3', company: 'Sami Pharma', category: 'Capsule', purchasePrice: 180.0, salePrice: 225.0 },
-      { name: 'Nims 100mg Tab', formula: 'Nimesulide', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Tonoflex P Tab', formula: 'Tramadol + Paracetamol', company: 'Sami Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
 
-      // --- 4. Hilton Pharma ---
+      // --- Hilton Pharma ---
       { name: 'Amlocard 5mg Tab', formula: 'Amlodipine', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 10.0, salePrice: 13.0 },
-      { name: 'Amlocard 10mg Tab', formula: 'Amlodipine', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Atorva 10mg Tab', formula: 'Atorvastatin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Atorva 20mg Tab', formula: 'Atorvastatin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Atorva 40mg Tab', formula: 'Atorvastatin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 34.0, salePrice: 44.0 },
       { name: 'Cefim 400mg Cap', formula: 'Cefixime', company: 'Hilton Pharma', category: 'Capsule', purchasePrice: 74.0, salePrice: 92.0 },
-      { name: 'Cefim 100mg Syrup', formula: 'Cefixime', company: 'Hilton Pharma', category: 'Syrup', purchasePrice: 225.0, salePrice: 280.0 },
-      { name: 'Cefim 200mg Syrup', formula: 'Cefixime DS', company: 'Hilton Pharma', category: 'Syrup', purchasePrice: 350.0, salePrice: 430.0 },
-      { name: 'Hipro 250mg Tab', formula: 'Ciprofloxacin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Hipro 500mg Tab', formula: 'Ciprofloxacin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 26.0, salePrice: 33.0 },
       { name: 'Clopid 75mg Tab', formula: 'Clopidogrel', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
-      { name: 'Esom 20mg Cap', formula: 'Esomeprazole', company: 'Hilton Pharma', category: 'Capsule', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Esom 40mg Cap', formula: 'Esomeprazole', company: 'Hilton Pharma', category: 'Capsule', purchasePrice: 34.0, salePrice: 42.0 },
-      { name: 'Eziday 25mg Tab', formula: 'Losartan Potassium', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
       { name: 'Eziday 50mg Tab', formula: 'Losartan Potassium', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Eziday 100mg Tab', formula: 'Losartan Potassium', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Hi-Cal Syrup', formula: 'Calcium + Vitamin D3', company: 'Hilton Pharma', category: 'Syrup', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Leflo 500mg Tab', formula: 'Levofloxacin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 30.0, salePrice: 38.0 },
-      { name: 'Lorin 10mg Tab', formula: 'Loratadine', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 10.0, salePrice: 13.0 },
-      { name: 'Lorin Syrup', formula: 'Loratadine', company: 'Hilton Pharma', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Mefnac 250mg Tab', formula: 'Mefenamic Acid', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
       { name: 'Mefnac 500mg Tab', formula: 'Mefenamic Acid', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 6.0, salePrice: 8.0 },
-      { name: 'Mefnac Suspension', formula: 'Mefenamic Acid', company: 'Hilton Pharma', category: 'Syrup', purchasePrice: 105.0, salePrice: 132.0 },
-      { name: 'Montika 4mg Sachet', formula: 'Montelukast', company: 'Hilton Pharma', category: 'Sachet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Montika 5mg Tab', formula: 'Montelukast Chewable', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
       { name: 'Montika 10mg Tab', formula: 'Montelukast', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 24.0, salePrice: 30.0 },
-      { name: 'Omega 20mg Cap', formula: 'Omeprazole', company: 'Hilton Pharma', category: 'Capsule', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Omega 40mg Cap', formula: 'Omeprazole', company: 'Hilton Pharma', category: 'Capsule', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Pantocid 40mg Tab', formula: 'Pantoprazole', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Pantocid 40mg Inj', formula: 'Pantoprazole IV', company: 'Hilton Pharma', category: 'Injection', purchasePrice: 290.0, salePrice: 360.0 },
-      { name: 'Rosu 10mg Tab', formula: 'Rosuvastatin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 19.0, salePrice: 24.0 },
-      { name: 'Sitaglu 50/500 Tab', formula: 'Sitagliptin + Metformin', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
       { name: 'Sulcef 1g Inj', formula: 'Cefoperazone + Sulbactam', company: 'Hilton Pharma', category: 'Injection', purchasePrice: 420.0, salePrice: 520.0 },
-      { name: 'Sulcef 2g Inj', formula: 'Cefoperazone + Sulbactam', company: 'Hilton Pharma', category: 'Injection', purchasePrice: 690.0, salePrice: 850.0 },
-      { name: 'Ulsanic 500mg Tab', formula: 'Sucralfate', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Ulsanic 1g Tab', formula: 'Sucralfate', company: 'Hilton Pharma', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Ulsanic Syrup', formula: 'Sucralfate Suspension', company: 'Hilton Pharma', category: 'Syrup', purchasePrice: 210.0, salePrice: 260.0 },
-      { name: 'Methycobal 500mcg Inj', formula: 'Mecobalamin', company: 'Hilton Pharma', category: 'Injection', purchasePrice: 68.0, salePrice: 88.0 },
 
-      // --- 5. Abbott Laboratories ---
-      { name: 'Brufen 200mg Tab', formula: 'Ibuprofen', company: 'Abbott', category: 'Tablet', purchasePrice: 3.0, salePrice: 4.0 },
+      // --- Abbott ---
       { name: 'Brufen 400mg Tab', formula: 'Ibuprofen', company: 'Abbott', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
-      { name: 'Brufen 600mg Tab', formula: 'Ibuprofen', company: 'Abbott', category: 'Tablet', purchasePrice: 6.5, salePrice: 8.5 },
       { name: 'Brufen Syrup 120ml', formula: 'Ibuprofen Suspension', company: 'Abbott', category: 'Syrup', purchasePrice: 120.0, salePrice: 150.0 },
-      { name: 'Brufen DS Syrup', formula: 'Ibuprofen 200mg/5ml', company: 'Abbott', category: 'Syrup', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Arinac 200mg Tab', formula: 'Ibuprofen + Pseudoephedrine', company: 'Abbott', category: 'Tablet', purchasePrice: 8.5, salePrice: 11.0 },
       { name: 'Arinac Forte Tab', formula: 'Ibuprofen + Pseudoephedrine', company: 'Abbott', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Arinac Syrup 120ml', formula: 'Ibuprofen + Pseudoephedrine', company: 'Abbott', category: 'Syrup', purchasePrice: 135.0, salePrice: 168.0 },
-      { name: 'Klaricid 250mg Tab', formula: 'Clarithromycin', company: 'Abbott', category: 'Tablet', purchasePrice: 48.0, salePrice: 60.0 },
       { name: 'Klaricid 500mg Tab', formula: 'Clarithromycin', company: 'Abbott', category: 'Tablet', purchasePrice: 88.0, salePrice: 110.0 },
-      { name: 'Klaricid XL 500mg Tab', formula: 'Clarithromycin ER', company: 'Abbott', category: 'Tablet', purchasePrice: 95.0, salePrice: 118.0 },
-      { name: 'Klaricid 125mg Syrup', formula: 'Clarithromycin', company: 'Abbott', category: 'Syrup', purchasePrice: 295.0, salePrice: 365.0 },
-      { name: 'Klaricid 250mg Syrup', formula: 'Clarithromycin', company: 'Abbott', category: 'Syrup', purchasePrice: 465.0, salePrice: 575.0 },
-      { name: 'Klaricid 500mg Inj', formula: 'Clarithromycin IV', company: 'Abbott', category: 'Injection', purchasePrice: 680.0, salePrice: 830.0 },
       { name: 'Surbex-Z Tab', formula: 'Multivitamin + Zinc', company: 'Abbott', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Surbex-T Tab', formula: 'Vitamin B-Complex + C', company: 'Abbott', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Iberet-Folic 500 Tab', formula: 'Iron + Folic Acid + Vit C', company: 'Abbott', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Iberet-Folic Liquid', formula: 'Iron + Folic Acid Syrup', company: 'Abbott', category: 'Syrup', purchasePrice: 185.0, salePrice: 230.0 },
-      { name: 'Duphaston 10mg Tab', formula: 'Dydrogesterone', company: 'Abbott', category: 'Tablet', purchasePrice: 54.0, salePrice: 68.0 },
       { name: 'Duphalac Syrup 120ml', formula: 'Lactulose', company: 'Abbott', category: 'Syrup', purchasePrice: 280.0, salePrice: 345.0 },
-      { name: 'Duphalac Syrup 240ml', formula: 'Lactulose', company: 'Abbott', category: 'Syrup', purchasePrice: 495.0, salePrice: 610.0 },
-      { name: 'Creon 10000 Cap', formula: 'Pancreatin', company: 'Abbott', category: 'Capsule', purchasePrice: 45.0, salePrice: 58.0 },
-      { name: 'Creon 25000 Cap', formula: 'Pancreatin', company: 'Abbott', category: 'Capsule', purchasePrice: 88.0, salePrice: 110.0 },
-      { name: 'Epival 250mg Tab', formula: 'Divalproex Sodium', company: 'Abbott', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Epival 500mg Tab', formula: 'Divalproex Sodium', company: 'Abbott', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Epival Syrup', formula: 'Sodium Valproate', company: 'Abbott', category: 'Syrup', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Thyronorm 50mcg Tab', formula: 'Levothyroxine', company: 'Abbott', category: 'Tablet', purchasePrice: 5.5, salePrice: 7.5 },
-      { name: 'Thyronorm 100mcg Tab', formula: 'Levothyroxine', company: 'Abbott', category: 'Tablet', purchasePrice: 8.5, salePrice: 11.0 },
-      { name: 'Serc 8mg Tab', formula: 'Betahistine', company: 'Abbott', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Serc 16mg Tab', formula: 'Betahistine', company: 'Abbott', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Serc 24mg Tab', formula: 'Betahistine', company: 'Abbott', category: 'Tablet', purchasePrice: 30.0, salePrice: 38.0 },
-      { name: 'Entamizole Tab', formula: 'Metronidazole + Diloxanide', company: 'Abbott', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
       { name: 'Entamizole DS Tab', formula: 'Metronidazole + Diloxanide', company: 'Abbott', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Entamizole Syrup', formula: 'Metronidazole + Diloxanide', company: 'Abbott', category: 'Syrup', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Erythrocin 250mg Tab', formula: 'Erythromycin', company: 'Abbott', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Erythrocin 500mg Tab', formula: 'Erythromycin', company: 'Abbott', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
-      { name: 'Erythrocin Syrup', formula: 'Erythromycin', company: 'Abbott', category: 'Syrup', purchasePrice: 145.0, salePrice: 180.0 },
 
-      // --- 6. Highnoon Laboratories ---
+      // --- Highnoon ---
       { name: 'Combivair 125/250 Inhaler', formula: 'Salmeterol + Fluticasone', company: 'Highnoon', category: 'Inhaler', purchasePrice: 1180.0, salePrice: 1450.0 },
-      { name: 'Combivair Cap', formula: 'Salmeterol + Fluticasone DPI', company: 'Highnoon', category: 'Capsule', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Cycin 500mg Tab', formula: 'Ciprofloxacin', company: 'Highnoon', category: 'Tablet', purchasePrice: 26.0, salePrice: 33.0 },
-      { name: 'Cycin IV Inj', formula: 'Ciprofloxacin IV', company: 'Highnoon', category: 'Injection', purchasePrice: 190.0, salePrice: 235.0 },
-      { name: 'D-Absorb Drops', formula: 'Vitamin D3 Oral Drops', company: 'Highnoon', category: 'Drops', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'D-Absorb 200000 IU Inj', formula: 'Cholecalciferol', company: 'Highnoon', category: 'Injection', purchasePrice: 210.0, salePrice: 260.0 },
-      { name: 'Fenac 50mg Tab', formula: 'Diclofenac Sodium', company: 'Highnoon', category: 'Tablet', purchasePrice: 8.5, salePrice: 11.0 },
-      { name: 'Fenac Gel', formula: 'Diclofenac Gel', company: 'Highnoon', category: 'Cream/Ointment', purchasePrice: 175.0, salePrice: 218.0 },
       { name: 'Kestine 10mg Tab', formula: 'Ebastine', company: 'Highnoon', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Kestine 20mg Tab', formula: 'Ebastine', company: 'Highnoon', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Kestine Syrup', formula: 'Ebastine', company: 'Highnoon', category: 'Syrup', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Misar 20mg Tab', formula: 'Telmisartan', company: 'Highnoon', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
       { name: 'Misar 40mg Tab', formula: 'Telmisartan', company: 'Highnoon', category: 'Tablet', purchasePrice: 24.0, salePrice: 30.0 },
-      { name: 'Misar 80mg Tab', formula: 'Telmisartan', company: 'Highnoon', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Misar-H 40/12.5 Tab', formula: 'Telmisartan + HCTZ', company: 'Highnoon', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Prazole 20mg Cap', formula: 'Omeprazole', company: 'Highnoon', category: 'Capsule', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Prazole 40mg Cap', formula: 'Omeprazole', company: 'Highnoon', category: 'Capsule', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Prazole 40mg Inj', formula: 'Omeprazole IV', company: 'Highnoon', category: 'Injection', purchasePrice: 265.0, salePrice: 325.0 },
       { name: 'Tagipmet 50/500 Tab', formula: 'Sitagliptin + Metformin', company: 'Highnoon', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Tagipmet 50/1000 Tab', formula: 'Sitagliptin + Metformin', company: 'Highnoon', category: 'Tablet', purchasePrice: 34.0, salePrice: 43.0 },
-      { name: 'Tamsulin 0.4mg Cap', formula: 'Tamsulosin', company: 'Highnoon', category: 'Capsule', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Tres-Orix Forte Syrup', formula: 'Appetite Stimulant', company: 'Highnoon', category: 'Syrup', purchasePrice: 295.0, salePrice: 365.0 },
-      { name: 'Trimetabol Syrup', formula: 'Metopine + Amino Acids', company: 'Highnoon', category: 'Syrup', purchasePrice: 310.0, salePrice: 380.0 },
-      { name: 'Zeegap 50mg Cap', formula: 'Pregabalin', company: 'Highnoon', category: 'Capsule', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Zeegap 75mg Cap', formula: 'Pregabalin', company: 'Highnoon', category: 'Capsule', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Zeegap 150mg Cap', formula: 'Pregabalin', company: 'Highnoon', category: 'Capsule', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Zetro 250mg Tab', formula: 'Azithromycin', company: 'Highnoon', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
       { name: 'Zetro 500mg Tab', formula: 'Azithromycin', company: 'Highnoon', category: 'Tablet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Zetro Syrup', formula: 'Azithromycin', company: 'Highnoon', category: 'Syrup', purchasePrice: 245.0, salePrice: 300.0 },
       { name: 'Loprin 75mg Tab', formula: 'Aspirin Low Dose', company: 'Highnoon', category: 'Tablet', purchasePrice: 3.5, salePrice: 4.5 },
-      { name: 'Coferb Syrup 120ml', formula: 'Ivy Leaf Extract', company: 'Highnoon', category: 'Syrup', purchasePrice: 295.0, salePrice: 360.0 },
 
-      // --- 7. Searle Pakistan ---
-      { name: 'Nuberol Tab', formula: 'Paracetamol + Orphenadrine', company: 'Searle', category: 'Tablet', purchasePrice: 8.0, salePrice: 10.5 },
+      // --- Searle ---
       { name: 'Nuberol Forte Tab', formula: 'Paracetamol + Orphenadrine', company: 'Searle', category: 'Tablet', purchasePrice: 11.0, salePrice: 14.5 },
       { name: 'Gravinate 50mg Tab', formula: 'Dimenhydrinate', company: 'Searle', category: 'Tablet', purchasePrice: 4.0, salePrice: 5.5 },
-      { name: 'Gravinate Syrup', formula: 'Dimenhydrinate', company: 'Searle', category: 'Syrup', purchasePrice: 85.0, salePrice: 108.0 },
-      { name: 'Gravinate 50mg Inj', formula: 'Dimenhydrinate IM/IV', company: 'Searle', category: 'Injection', purchasePrice: 28.0, salePrice: 38.0 },
       { name: 'Extor 5/80 Tab', formula: 'Amlodipine + Valsartan', company: 'Searle', category: 'Tablet', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Extor 5/160 Tab', formula: 'Amlodipine + Valsartan', company: 'Searle', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Extor 10/160 Tab', formula: 'Amlodipine + Valsartan', company: 'Searle', category: 'Tablet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Aldactone 25mg Tab', formula: 'Spironolactone', company: 'Searle', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Aldactone 100mg Tab', formula: 'Spironolactone', company: 'Searle', category: 'Tablet', purchasePrice: 24.0, salePrice: 30.0 },
-      { name: 'Lomotil Tab', formula: 'Diphenoxylate + Atropine', company: 'Searle', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
-      { name: 'Lomotil Liquid', formula: 'Diphenoxylate + Atropine', company: 'Searle', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
       { name: 'Hydryllin Syrup 120ml', formula: 'Aminophylline + Diphenhydramine', company: 'Searle', category: 'Syrup', purchasePrice: 110.0, salePrice: 140.0 },
-      { name: 'Hydryllin DM Syrup', formula: 'Dextromethorphan + Cough Relief', company: 'Searle', category: 'Syrup', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Hydryllin Sugar Free Syrup', formula: 'Diabetic Cough Syrup', company: 'Searle', category: 'Syrup', purchasePrice: 135.0, salePrice: 168.0 },
       { name: 'Peditral ORS Sachet', formula: 'Oral Rehydration Salts', company: 'Searle', category: 'Sachet', purchasePrice: 22.0, salePrice: 30.0 },
-      { name: 'Mucaine Syrup', formula: 'Oxethazaine + Antacid', company: 'Searle', category: 'Syrup', purchasePrice: 165.0, salePrice: 205.0 },
       { name: 'Solu-Cortef 100mg Inj', formula: 'Hydrocortisone IV/IM', company: 'Searle', category: 'Injection', purchasePrice: 165.0, salePrice: 210.0 },
-      { name: 'Solu-Cortef 250mg Inj', formula: 'Hydrocortisone IV/IM', company: 'Searle', category: 'Injection', purchasePrice: 295.0, salePrice: 365.0 },
-      { name: 'Solu-Medrol 40mg Inj', formula: 'Methylprednisolone', company: 'Searle', category: 'Injection', purchasePrice: 310.0, salePrice: 385.0 },
-      { name: 'Solu-Medrol 125mg Inj', formula: 'Methylprednisolone', company: 'Searle', category: 'Injection', purchasePrice: 540.0, salePrice: 665.0 },
-      { name: 'Depo-Medrol 40mg Inj', formula: 'Methylprednisolone Acetate', company: 'Searle', category: 'Injection', purchasePrice: 320.0, salePrice: 395.0 },
-      { name: 'Unasyn 375mg Tab', formula: 'Sultamicillin', company: 'Searle', category: 'Tablet', purchasePrice: 54.0, salePrice: 68.0 },
-      { name: 'Unasyn 750mg Tab', formula: 'Sultamicillin', company: 'Searle', category: 'Tablet', purchasePrice: 88.0, salePrice: 110.0 },
-      { name: 'Unasyn 1.5g Inj', formula: 'Ampicillin + Sulbactam', company: 'Searle', category: 'Injection', purchasePrice: 280.0, salePrice: 345.0 },
-      { name: 'Cytotec 200mcg Tab', formula: 'Misoprostol', company: 'Searle', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Maxitrol Eye Drops', formula: 'Dexamethasone + Neomycin + Polymyxin', company: 'Searle', category: 'Drops', purchasePrice: 265.0, salePrice: 325.0 },
-      { name: 'Tobrex Eye Drops', formula: 'Tobramycin', company: 'Searle', category: 'Drops', purchasePrice: 245.0, salePrice: 300.0 },
-      { name: 'Tobrex Eye Ointment', formula: 'Tobramycin', company: 'Searle', category: 'Cream/Ointment', purchasePrice: 225.0, salePrice: 280.0 },
-      { name: 'Vigamox Eye Drops', formula: 'Moxifloxacin Ophthalmic', company: 'Searle', category: 'Drops', purchasePrice: 485.0, salePrice: 595.0 },
 
-      // --- 8. Martin Dow ---
+      // --- Martin Dow ---
       { name: 'Glucophage 500mg Tab', formula: 'Metformin', company: 'Martin Dow', category: 'Tablet', purchasePrice: 5.0, salePrice: 6.5 },
-      { name: 'Glucophage 850mg Tab', formula: 'Metformin', company: 'Martin Dow', category: 'Tablet', purchasePrice: 7.5, salePrice: 10.0 },
-      { name: 'Glucophage 1000mg Tab', formula: 'Metformin', company: 'Martin Dow', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Glucophage XR 500mg Tab', formula: 'Metformin ER', company: 'Martin Dow', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Glucophage XR 750mg Tab', formula: 'Metformin ER', company: 'Martin Dow', category: 'Tablet', purchasePrice: 12.0, salePrice: 15.5 },
-      { name: 'Glucophage XR 1000mg Tab', formula: 'Metformin ER', company: 'Martin Dow', category: 'Tablet', purchasePrice: 15.0, salePrice: 19.5 },
-      { name: 'Concor 2.5mg Tab', formula: 'Bisoprolol', company: 'Martin Dow', category: 'Tablet', purchasePrice: 12.0, salePrice: 15.5 },
       { name: 'Concor 5mg Tab', formula: 'Bisoprolol', company: 'Martin Dow', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Concor 10mg Tab', formula: 'Bisoprolol', company: 'Martin Dow', category: 'Tablet', purchasePrice: 24.0, salePrice: 31.0 },
-      { name: 'Concor Plus 5/12.5 Tab', formula: 'Bisoprolol + HCTZ', company: 'Martin Dow', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
       { name: 'Sangobion Cap', formula: 'Iron + Folic Acid + B12', company: 'Martin Dow', category: 'Capsule', purchasePrice: 11.0, salePrice: 14.5 },
-      { name: 'Sangobion Syrup', formula: 'Iron + Multivitamin', company: 'Martin Dow', category: 'Syrup', purchasePrice: 195.0, salePrice: 240.0 },
       { name: 'Neurobion Tab', formula: 'Vitamin B1, B6, B12', company: 'Martin Dow', category: 'Tablet', purchasePrice: 12.0, salePrice: 15.5 },
-      { name: 'Neurobion Inj', formula: 'Vitamin B1, B6, B12 IM', company: 'Martin Dow', category: 'Injection', purchasePrice: 48.0, salePrice: 60.0 },
-      { name: 'Evion 200mg Cap', formula: 'Vitamin E', company: 'Martin Dow', category: 'Capsule', purchasePrice: 8.5, salePrice: 11.0 },
       { name: 'Evion 400mg Cap', formula: 'Vitamin E', company: 'Martin Dow', category: 'Capsule', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Evion 600mg Cap', formula: 'Vitamin E', company: 'Martin Dow', category: 'Capsule', purchasePrice: 17.0, salePrice: 22.0 },
-      { name: 'Ceclor 250mg Cap', formula: 'Cefaclor', company: 'Martin Dow', category: 'Capsule', purchasePrice: 34.0, salePrice: 44.0 },
-      { name: 'Ceclor 500mg Cap', formula: 'Cefaclor', company: 'Martin Dow', category: 'Capsule', purchasePrice: 58.0, salePrice: 74.0 },
-      { name: 'Ceclor 125mg Syrup', formula: 'Cefaclor', company: 'Martin Dow', category: 'Syrup', purchasePrice: 265.0, salePrice: 325.0 },
-      { name: 'Ceclor 250mg Syrup', formula: 'Cefaclor', company: 'Martin Dow', category: 'Syrup', purchasePrice: 395.0, salePrice: 485.0 },
-      { name: 'Ceclor Drops', formula: 'Cefaclor Infant Drops', company: 'Martin Dow', category: 'Drops', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Rivotril 0.5mg Tab', formula: 'Clonazepam', company: 'Martin Dow', category: 'Tablet', purchasePrice: 8.0, salePrice: 10.5 },
-      { name: 'Rivotril 2mg Tab', formula: 'Clonazepam', company: 'Martin Dow', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Lexotanil 1.5mg Tab', formula: 'Bromazepam', company: 'Martin Dow', category: 'Tablet', purchasePrice: 8.0, salePrice: 10.5 },
-      { name: 'Lexotanil 3mg Tab', formula: 'Bromazepam', company: 'Martin Dow', category: 'Tablet', purchasePrice: 11.0, salePrice: 14.5 },
-      { name: 'Rocephin 250mg Inj', formula: 'Ceftriaxone IV/IM', company: 'Martin Dow', category: 'Injection', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Rocephin 500mg Inj', formula: 'Ceftriaxone IV/IM', company: 'Martin Dow', category: 'Injection', purchasePrice: 245.0, salePrice: 300.0 },
       { name: 'Rocephin 1g IV/IM Inj', formula: 'Ceftriaxone', company: 'Martin Dow', category: 'Injection', purchasePrice: 390.0, salePrice: 480.0 },
-      { name: 'Rocephin 2g IV Inj', formula: 'Ceftriaxone', company: 'Martin Dow', category: 'Injection', purchasePrice: 620.0, salePrice: 760.0 },
-      { name: 'Becozym Inj', formula: 'Vitamin B-Complex IV/IM', company: 'Martin Dow', category: 'Injection', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Becozym Syrup', formula: 'Vitamin B-Complex', company: 'Martin Dow', category: 'Syrup', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Valium 5mg Tab', formula: 'Diazepam', company: 'Martin Dow', category: 'Tablet', purchasePrice: 5.0, salePrice: 6.5 },
-      { name: 'Valium 10mg Inj', formula: 'Diazepam IV/IM', company: 'Martin Dow', category: 'Injection', purchasePrice: 35.0, salePrice: 46.0 },
 
-      // --- 9. Sanofi Pakistan ---
-      { name: 'Flagyl 200mg Tab', formula: 'Metronidazole', company: 'Sanofi', category: 'Tablet', purchasePrice: 3.0, salePrice: 4.0 },
+      // --- Sanofi ---
       { name: 'Flagyl 400mg Tab', formula: 'Metronidazole', company: 'Sanofi', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
-      { name: 'Flagyl 200mg Susp', formula: 'Metronidazole', company: 'Sanofi', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Flagyl 500mg IV Infusion', formula: 'Metronidazole IV', company: 'Sanofi', category: 'Injection', purchasePrice: 135.0, salePrice: 168.0 },
-      { name: 'No-Spa 40mg Tab', formula: 'Drotaverine', company: 'Sanofi', category: 'Tablet', purchasePrice: 8.5, salePrice: 11.0 },
       { name: 'No-Spa Forte 80mg Tab', formula: 'Drotaverine', company: 'Sanofi', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'No-Spa 40mg Inj', formula: 'Drotaverine IM/IV', company: 'Sanofi', category: 'Injection', purchasePrice: 36.0, salePrice: 46.0 },
-      { name: 'Amaryl 1mg Tab', formula: 'Glimepiride', company: 'Sanofi', category: 'Tablet', purchasePrice: 11.0, salePrice: 14.5 },
       { name: 'Amaryl 2mg Tab', formula: 'Glimepiride', company: 'Sanofi', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Amaryl 3mg Tab', formula: 'Glimepiride', company: 'Sanofi', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Amaryl 4mg Tab', formula: 'Glimepiride', company: 'Sanofi', category: 'Tablet', purchasePrice: 26.0, salePrice: 34.0 },
-      { name: 'Lantus SoloStar Inj', formula: 'Insulin Glargine', company: 'Sanofi', category: 'Injection', purchasePrice: 1680.0, salePrice: 1980.0 },
-      { name: 'Apidra SoloStar Inj', formula: 'Insulin Glulisine', company: 'Sanofi', category: 'Injection', purchasePrice: 1420.0, salePrice: 1680.0 },
       { name: 'Lasix 40mg Tab', formula: 'Furosemide', company: 'Sanofi', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
-      { name: 'Lasix 20mg Inj', formula: 'Furosemide IV/IM', company: 'Sanofi', category: 'Injection', purchasePrice: 24.0, salePrice: 35.0 },
       { name: 'Avil 25mg Tab', formula: 'Pheniramine Maleate', company: 'Sanofi', category: 'Tablet', purchasePrice: 2.5, salePrice: 3.5 },
-      { name: 'Avil 50mg Tab', formula: 'Pheniramine Maleate', company: 'Sanofi', category: 'Tablet', purchasePrice: 3.5, salePrice: 5.0 },
-      { name: 'Avil 45.5mg Inj', formula: 'Pheniramine Maleate IM/IV', company: 'Sanofi', category: 'Injection', purchasePrice: 22.0, salePrice: 30.0 },
-      { name: 'Avil Syrup', formula: 'Pheniramine Maleate', company: 'Sanofi', category: 'Syrup', purchasePrice: 78.0, salePrice: 98.0 },
-      { name: 'Telfast 60mg Tab', formula: 'Fexofenadine', company: 'Sanofi', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
       { name: 'Telfast 120mg Tab', formula: 'Fexofenadine', company: 'Sanofi', category: 'Tablet', purchasePrice: 26.0, salePrice: 33.0 },
-      { name: 'Telfast 180mg Tab', formula: 'Fexofenadine', company: 'Sanofi', category: 'Tablet', purchasePrice: 34.0, salePrice: 44.0 },
-      { name: 'Allegra Syrup', formula: 'Fexofenadine', company: 'Sanofi', category: 'Syrup', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Plavix 75mg Tab', formula: 'Clopidogrel', company: 'Sanofi', category: 'Tablet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Clexane 40mg Inj', formula: 'Enoxaparin Sodium', company: 'Sanofi', category: 'Injection', purchasePrice: 880.0, salePrice: 1080.0 },
-      { name: 'Clexane 60mg Inj', formula: 'Enoxaparin Sodium', company: 'Sanofi', category: 'Injection', purchasePrice: 1180.0, salePrice: 1450.0 },
-      { name: 'Aprovel 150mg Tab', formula: 'Irbesartan', company: 'Sanofi', category: 'Tablet', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Aprovel 300mg Tab', formula: 'Irbesartan', company: 'Sanofi', category: 'Tablet', purchasePrice: 48.0, salePrice: 60.0 },
-      { name: 'Epilim 200mg Tab', formula: 'Sodium Valproate', company: 'Sanofi', category: 'Tablet', purchasePrice: 11.0, salePrice: 14.5 },
-      { name: 'Epilim 500mg Tab', formula: 'Sodium Valproate', company: 'Sanofi', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
-      { name: 'Epilim Syrup', formula: 'Sodium Valproate', company: 'Sanofi', category: 'Syrup', purchasePrice: 225.0, salePrice: 280.0 },
-      { name: 'Enterogermina Vial', formula: 'Bacillus Clausii Probiotic', company: 'Sanofi', category: 'Drops', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Maalox Suspension', formula: 'Aluminium + Magnesium Hydroxide', company: 'Sanofi', category: 'Syrup', purchasePrice: 175.0, salePrice: 218.0 },
-      { name: 'Claforan 1g Inj', formula: 'Cefotaxime IV/IM', company: 'Sanofi', category: 'Injection', purchasePrice: 285.0, salePrice: 350.0 },
 
-      // --- 10. Bosch Pharma ---
+      // --- Bosch ---
       { name: 'Ceftra 1g Inj', formula: 'Ceftriaxone IV/IM', company: 'Bosch', category: 'Injection', purchasePrice: 220.0, salePrice: 275.0 },
-      { name: 'Ceftra 2g Inj', formula: 'Ceftriaxone IV', company: 'Bosch', category: 'Injection', purchasePrice: 395.0, salePrice: 485.0 },
-      { name: 'Amikacin 250mg Inj', formula: 'Amikacin Sulphate', company: 'Bosch', category: 'Injection', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Amikacin 500mg Inj', formula: 'Amikacin Sulphate', company: 'Bosch', category: 'Injection', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Ampiclox 250mg Cap', formula: 'Ampicillin + Cloxacillin', company: 'Bosch', category: 'Capsule', purchasePrice: 9.0, salePrice: 12.0 },
       { name: 'Ampiclox 500mg Cap', formula: 'Ampicillin + Cloxacillin', company: 'Bosch', category: 'Capsule', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Ampiclox Syrup', formula: 'Ampicillin + Cloxacillin', company: 'Bosch', category: 'Syrup', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Ampiclox 500mg Inj', formula: 'Ampicillin + Cloxacillin', company: 'Bosch', category: 'Injection', purchasePrice: 110.0, salePrice: 138.0 },
-      { name: 'Calamox 625mg Tab', formula: 'Amoxicillin + Clavulanate', company: 'Bosch', category: 'Tablet', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Bosch-Cef 400mg Cap', formula: 'Cefixime', company: 'Bosch', category: 'Capsule', purchasePrice: 68.0, salePrice: 85.0 },
-      { name: 'Bosch-Cef Syrup', formula: 'Cefixime', company: 'Bosch', category: 'Syrup', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Cipro-B 500mg Tab', formula: 'Ciprofloxacin', company: 'Bosch', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
       { name: 'Dexamethasone 4mg Inj', formula: 'Dexamethasone', company: 'Bosch', category: 'Injection', purchasePrice: 22.0, salePrice: 30.0 },
-      { name: 'Diclofenac 75mg Inj', formula: 'Diclofenac Sodium IM', company: 'Bosch', category: 'Injection', purchasePrice: 28.0, salePrice: 38.0 },
-      { name: 'Gentamicin 80mg Inj', formula: 'Gentamicin Sulphate', company: 'Bosch', category: 'Injection', purchasePrice: 28.0, salePrice: 38.0 },
-      { name: 'Hydrocortisone 100mg Inj', formula: 'Hydrocortisone IV/IM', company: 'Bosch', category: 'Injection', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Meropenem 500mg Inj', formula: 'Meropenem IV', company: 'Bosch', category: 'Injection', purchasePrice: 680.0, salePrice: 830.0 },
-      { name: 'Meropenem 1g Inj', formula: 'Meropenem IV', company: 'Bosch', category: 'Injection', purchasePrice: 1180.0, salePrice: 1450.0 },
-      { name: 'Metoclopramide 10mg Inj', formula: 'Metoclopramide', company: 'Bosch', category: 'Injection', purchasePrice: 18.0, salePrice: 25.0 },
-      { name: 'Ondansetron 4mg Inj', formula: 'Ondansetron', company: 'Bosch', category: 'Injection', purchasePrice: 65.0, salePrice: 82.0 },
-      { name: 'Ondansetron 8mg Inj', formula: 'Ondansetron', company: 'Bosch', category: 'Injection', purchasePrice: 115.0, salePrice: 145.0 },
-      { name: 'Piperacillin+Tazobactam 4.5g', formula: 'Pip-Tazo IV', company: 'Bosch', category: 'Injection', purchasePrice: 780.0, salePrice: 960.0 },
-      { name: 'Tramadol 100mg Inj', formula: 'Tramadol HCl', company: 'Bosch', category: 'Injection', purchasePrice: 48.0, salePrice: 62.0 },
-      { name: 'Vancomycin 500mg Inj', formula: 'Vancomycin IV', company: 'Bosch', category: 'Injection', purchasePrice: 495.0, salePrice: 610.0 },
-      { name: 'Vancomycin 1g Inj', formula: 'Vancomycin IV', company: 'Bosch', category: 'Injection', purchasePrice: 860.0, salePrice: 1050.0 },
+      { name: 'Normal Saline 0.9% 500ml', formula: 'Sodium Chloride IV', company: 'Bosch', category: 'Injection', purchasePrice: 110.0, salePrice: 140.0 },
 
-      // --- 11. Pfizer ---
-      { name: 'Ponstan 250mg Tab', formula: 'Mefenamic Acid', company: 'Pfizer', category: 'Tablet', purchasePrice: 4.0, salePrice: 5.5 },
-      { name: 'Ponstan 500mg Tab', formula: 'Mefenamic Acid', company: 'Pfizer', category: 'Tablet', purchasePrice: 5.5, salePrice: 7.5 },
+      // --- Pfizer ---
       { name: 'Ponstan Forte Tab', formula: 'Mefenamic Acid', company: 'Pfizer', category: 'Tablet', purchasePrice: 6.0, salePrice: 8.0 },
-      { name: 'Ponstan Syrup', formula: 'Mefenamic Acid', company: 'Pfizer', category: 'Syrup', purchasePrice: 115.0, salePrice: 145.0 },
       { name: 'Vibramycin 100mg Cap', formula: 'Doxycycline', company: 'Pfizer', category: 'Capsule', purchasePrice: 10.0, salePrice: 13.0 },
-      { name: 'Zithromax 250mg Cap', formula: 'Azithromycin', company: 'Pfizer', category: 'Capsule', purchasePrice: 38.0, salePrice: 48.0 },
       { name: 'Zithromax 500mg Tab', formula: 'Azithromycin', company: 'Pfizer', category: 'Tablet', purchasePrice: 58.0, salePrice: 74.0 },
-      { name: 'Zithromax Syrup', formula: 'Azithromycin', company: 'Pfizer', category: 'Syrup', purchasePrice: 295.0, salePrice: 365.0 },
       { name: 'Norvasc 5mg Tab', formula: 'Amlodipine', company: 'Pfizer', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Norvasc 10mg Tab', formula: 'Amlodipine', company: 'Pfizer', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Lipitor 10mg Tab', formula: 'Atorvastatin', company: 'Pfizer', category: 'Tablet', purchasePrice: 26.0, salePrice: 33.0 },
-      { name: 'Lipitor 20mg Tab', formula: 'Atorvastatin', company: 'Pfizer', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Lyrica 50mg Cap', formula: 'Pregabalin', company: 'Pfizer', category: 'Capsule', purchasePrice: 28.0, salePrice: 36.0 },
       { name: 'Lyrica 75mg Cap', formula: 'Pregabalin', company: 'Pfizer', category: 'Capsule', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Lyrica 150mg Cap', formula: 'Pregabalin', company: 'Pfizer', category: 'Capsule', purchasePrice: 62.0, salePrice: 78.0 },
-      { name: 'Diflucan 150mg Cap', formula: 'Fluconazole', company: 'Pfizer', category: 'Capsule', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Feldene 20mg Cap', formula: 'Piroxicam', company: 'Pfizer', category: 'Capsule', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Feldene Gel', formula: 'Piroxicam Gel', company: 'Pfizer', category: 'Cream/Ointment', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Feldene 20mg Inj', formula: 'Piroxicam IM', company: 'Pfizer', category: 'Injection', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Dalacin C 300mg Cap', formula: 'Clindamycin', company: 'Pfizer', category: 'Capsule', purchasePrice: 42.0, salePrice: 54.0 },
 
-      // --- 12. Novartis ---
+      // --- Novartis ---
       { name: 'Voltaren 50mg Tab', formula: 'Diclofenac Sodium', company: 'Novartis', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Voltaren 100mg Tab', formula: 'Diclofenac Sodium SR', company: 'Novartis', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Voltaren 75mg Inj', formula: 'Diclofenac Sodium IM', company: 'Novartis', category: 'Injection', purchasePrice: 48.0, salePrice: 60.0 },
-      { name: 'Voltaren Emulgel', formula: 'Diclofenac Diethylamine', company: 'Novartis', category: 'Cream/Ointment', purchasePrice: 245.0, salePrice: 300.0 },
       { name: 'Caflam 50mg Tab', formula: 'Diclofenac Potassium', company: 'Novartis', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Exforge 5/80mg Tab', formula: 'Amlodipine + Valsartan', company: 'Novartis', category: 'Tablet', purchasePrice: 48.0, salePrice: 60.0 },
       { name: 'Exforge 5/160mg Tab', formula: 'Amlodipine + Valsartan', company: 'Novartis', category: 'Tablet', purchasePrice: 56.0, salePrice: 70.0 },
-      { name: 'Exforge 10/160mg Tab', formula: 'Amlodipine + Valsartan', company: 'Novartis', category: 'Tablet', purchasePrice: 64.0, salePrice: 80.0 },
-      { name: 'Galvus 50mg Tab', formula: 'Vildagliptin', company: 'Novartis', category: 'Tablet', purchasePrice: 34.0, salePrice: 44.0 },
       { name: 'Galvus Met 50/500 Tab', formula: 'Vildagliptin + Metformin', company: 'Novartis', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Galvus Met 50/850 Tab', formula: 'Vildagliptin + Metformin', company: 'Novartis', category: 'Tablet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Galvus Met 50/1000 Tab', formula: 'Vildagliptin + Metformin', company: 'Novartis', category: 'Tablet', purchasePrice: 46.0, salePrice: 58.0 },
-      { name: 'Diovan 80mg Tab', formula: 'Valsartan', company: 'Novartis', category: 'Tablet', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Diovan 160mg Tab', formula: 'Valsartan', company: 'Novartis', category: 'Tablet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Tegretol 200mg Tab', formula: 'Carbamazepine', company: 'Novartis', category: 'Tablet', purchasePrice: 8.5, salePrice: 11.0 },
-      { name: 'Tegretol 400mg Tab', formula: 'Carbamazepine', company: 'Novartis', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Tegretol Syrup', formula: 'Carbamazepine', company: 'Novartis', category: 'Syrup', purchasePrice: 185.0, salePrice: 230.0 },
-      { name: 'Sirdalud 2mg Tab', formula: 'Tizanidine', company: 'Novartis', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
 
-      // --- 13. Bayer ---
+      // --- Bayer ---
       { name: 'Disprin 300mg Tab', formula: 'Aspirin Soluble', company: 'Bayer', category: 'Tablet', purchasePrice: 2.5, salePrice: 3.5 },
-      { name: 'Ciproxin 250mg Tab', formula: 'Ciprofloxacin', company: 'Bayer', category: 'Tablet', purchasePrice: 24.0, salePrice: 30.0 },
       { name: 'Ciproxin 500mg Tab', formula: 'Ciprofloxacin', company: 'Bayer', category: 'Tablet', purchasePrice: 36.0, salePrice: 45.0 },
-      { name: 'Ciproxin 200mg IV Inj', formula: 'Ciprofloxacin IV', company: 'Bayer', category: 'Injection', purchasePrice: 245.0, salePrice: 300.0 },
       { name: 'Canesten Cream 10g', formula: 'Clotrimazole', company: 'Bayer', category: 'Cream/Ointment', purchasePrice: 130.0, salePrice: 160.0 },
-      { name: 'Xarelto 10mg Tab', formula: 'Rivaroxaban', company: 'Bayer', category: 'Tablet', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Xarelto 15mg Tab', formula: 'Rivaroxaban', company: 'Bayer', category: 'Tablet', purchasePrice: 165.0, salePrice: 205.0 },
       { name: 'Xarelto 20mg Tab', formula: 'Rivaroxaban', company: 'Bayer', category: 'Tablet', purchasePrice: 175.0, salePrice: 218.0 },
-      { name: 'Glucobay 50mg Tab', formula: 'Acarbose', company: 'Bayer', category: 'Tablet', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Supradyn Tab', formula: 'Multivitamin + Minerals', company: 'Bayer', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Redoxon Tab', formula: 'Vitamin C + Zinc', company: 'Bayer', category: 'Tablet', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Primolut-N 5mg Tab', formula: 'Norethisterone', company: 'Bayer', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Yasmin Tab', formula: 'Drospirenone + Ethinylestradiol', company: 'Bayer', category: 'Tablet', purchasePrice: 48.0, salePrice: 60.0 },
 
-      // --- 14. AGP / Herbion / Brookes / Tabros / Ferozsons / Reckitt ---
+      // --- AGP / Brookes / Herbion / Ferozsons / CCL / Genix ---
       { name: 'Rigix 10mg Tab', formula: 'Cetirizine', company: 'AGP', category: 'Tablet', purchasePrice: 9.0, salePrice: 12.0 },
-      { name: 'Rigix Syrup 60ml', formula: 'Cetirizine', company: 'AGP', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Rigix Drops', formula: 'Cetirizine Infant Drops', company: 'AGP', category: 'Drops', purchasePrice: 110.0, salePrice: 138.0 },
       { name: 'Osnate-D Tab', formula: 'Ossein Mineral + Vitamin D', company: 'AGP', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Osnate-800 Tab', formula: 'Ossein Mineral Complex', company: 'AGP', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
       { name: 'Spasler-P Tab', formula: 'Hyoscine Butylbromide', company: 'Brookes', category: 'Tablet', purchasePrice: 7.5, salePrice: 10.0 },
-      { name: 'Spasler-P Syrup', formula: 'Hyoscine Butylbromide', company: 'Brookes', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Spasler-P Inj', formula: 'Hyoscine Butylbromide IV/IM', company: 'Brookes', category: 'Injection', purchasePrice: 32.0, salePrice: 42.0 },
       { name: 'Pyodine Solution 60ml', formula: 'Povidone-Iodine Antiseptic', company: 'Brookes', category: 'Other', purchasePrice: 120.0, salePrice: 150.0 },
-      { name: 'Pyodine Ointment 20g', formula: 'Povidone-Iodine', company: 'Brookes', category: 'Cream/Ointment', purchasePrice: 135.0, salePrice: 168.0 },
-      { name: 'Pyodine Gargles 120ml', formula: 'Povidone-Iodine', company: 'Brookes', category: 'Syrup', purchasePrice: 195.0, salePrice: 240.0 },
       { name: 'Linkus Syrup 120ml', formula: 'Herbal Cough Relief', company: 'Herbion', category: 'Syrup', purchasePrice: 195.0, salePrice: 240.0 },
-      { name: 'Linkus Sugar Free Syrup', formula: 'Herbal Cough Relief', company: 'Herbion', category: 'Syrup', purchasePrice: 215.0, salePrice: 265.0 },
-      { name: 'Linkus Lozenges', formula: 'Sore Throat Relief', company: 'Herbion', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Acefyl Cough Syrup 125ml', formula: 'Acefylline + Diphenhydramine', company: 'Nabiqasim', category: 'Syrup', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Gaviscon Advance Syrup', formula: 'Sodium Alginate + Potassium', company: 'Reckitt Benckiser', category: 'Syrup', purchasePrice: 310.0, salePrice: 380.0 },
-      { name: 'Eno Regular Sachet', formula: 'Sodium Bicarbonate', company: 'Reckitt Benckiser', category: 'Sachet', purchasePrice: 18.0, salePrice: 25.0 },
-      { name: 'Cipotic Ear Drops', formula: 'Ciprofloxacin', company: 'Tabros', category: 'Drops', purchasePrice: 135.0, salePrice: 168.0 },
-      { name: 'Xynosine Nasal Drops', formula: 'Xylometazoline', company: 'Zafa', category: 'Drops', purchasePrice: 85.0, salePrice: 110.0 },
-      { name: 'Fucidin Cream 15g', formula: 'Fusidic Acid', company: 'LEO Pharma', category: 'Cream/Ointment', purchasePrice: 310.0, salePrice: 380.0 },
-      { name: 'Tobradex Eye Drops', formula: 'Tobramycin + Dexamethasone', company: 'Alcon', category: 'Drops', purchasePrice: 380.0, salePrice: 465.0 },
-      { name: 'Tears Naturale II Drops', formula: 'Artificial Tears', company: 'Alcon', category: 'Drops', purchasePrice: 420.0, salePrice: 515.0 },
-      { name: 'Omeg 20mg Cap', formula: 'Omeprazole', company: 'Ferozsons', category: 'Capsule', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Cac 1000 Plus Tab', formula: 'Calcium + Vit C + Vit D', company: 'GSK', category: 'Tablet', purchasePrice: 26.0, salePrice: 34.0 },
-      { name: 'Maxflow 0.4mg Cap', formula: 'Tamsulosin', company: 'PharmEvo', category: 'Capsule', purchasePrice: 26.0, salePrice: 34.0 },
-      { name: 'Lowplat 75mg Tab', formula: 'Clopidogrel', company: 'PharmEvo', category: 'Tablet', purchasePrice: 20.0, salePrice: 26.0 },
-
-      // --- 15. Ferozsons Laboratories ---
-      { name: 'Nexpro 20mg Cap', formula: 'Esomeprazole', company: 'Ferozsons', category: 'Capsule', purchasePrice: 22.0, salePrice: 28.0 },
       { name: 'Nexpro 40mg Cap', formula: 'Esomeprazole', company: 'Ferozsons', category: 'Capsule', purchasePrice: 34.0, salePrice: 43.0 },
-      { name: 'Nexpro HP Kit', formula: 'Esomeprazole + Clarithromycin + Amoxicillin', company: 'Ferozsons', category: 'Capsule', purchasePrice: 1250.0, salePrice: 1520.0 },
-      { name: 'Nexpro 40mg Inj', formula: 'Esomeprazole IV', company: 'Ferozsons', category: 'Injection', purchasePrice: 310.0, salePrice: 385.0 },
-      { name: 'Venofer Inj', formula: 'Iron Sucrose IV', company: 'Ferozsons', category: 'Injection', purchasePrice: 390.0, salePrice: 480.0 },
-      { name: 'Zyloric 100mg Tab', formula: 'Allopurinol', company: 'Ferozsons', category: 'Tablet', purchasePrice: 6.5, salePrice: 8.5 },
-      { name: 'Zyloric 300mg Tab', formula: 'Allopurinol', company: 'Ferozsons', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
       { name: 'Motilium 10mg Tab', formula: 'Domperidone', company: 'Ferozsons', category: 'Tablet', purchasePrice: 6.0, salePrice: 8.0 },
-      { name: 'Motilium Suspension', formula: 'Domperidone', company: 'Ferozsons', category: 'Syrup', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Vermox 100mg Tab', formula: 'Mebendazole', company: 'Ferozsons', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Vermox Suspension', formula: 'Mebendazole', company: 'Ferozsons', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Imodium 2mg Cap', formula: 'Loperamide', company: 'Ferozsons', category: 'Capsule', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Daktarin Oral Gel', formula: 'Miconazole', company: 'Ferozsons', category: 'Cream/Ointment', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Nizoral Shampoo', formula: 'Ketoconazole 2%', company: 'Ferozsons', category: 'Other', purchasePrice: 680.0, salePrice: 830.0 },
-
-      // --- 16. CCL Pharmaceuticals ---
       { name: 'Cefix-A 400mg Cap', formula: 'Cefixime', company: 'CCL', category: 'Capsule', purchasePrice: 72.0, salePrice: 90.0 },
-      { name: 'Cefix-A Syrup', formula: 'Cefixime', company: 'CCL', category: 'Syrup', purchasePrice: 220.0, salePrice: 275.0 },
-      { name: 'Co-Amoxiclav 625mg Tab', formula: 'Amoxicillin + Clavulanate', company: 'CCL', category: 'Tablet', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Drotin-M Tab', formula: 'Drotaverine + Mefenamic Acid', company: 'CCL', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Entox-P Tab', formula: 'Magaldrate + Simethicone', company: 'CCL', category: 'Tablet', purchasePrice: 6.5, salePrice: 8.5 },
-      { name: 'Entox-P Suspension', formula: 'Magaldrate + Simethicone', company: 'CCL', category: 'Syrup', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Gastroloc 20mg Cap', formula: 'Omeprazole', company: 'CCL', category: 'Capsule', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Gastroloc 40mg Cap', formula: 'Omeprazole', company: 'CCL', category: 'Capsule', purchasePrice: 28.0, salePrice: 36.0 },
-      { name: 'Loratyn 10mg Tab', formula: 'Loratadine', company: 'CCL', category: 'Tablet', purchasePrice: 9.5, salePrice: 12.5 },
-      { name: 'Ropark 2mg Tab', formula: 'Ropinirole', company: 'CCL', category: 'Tablet', purchasePrice: 24.0, salePrice: 30.0 },
-
-      // --- 17. Genix Pharma ---
       { name: 'Calcibon-D Tab', formula: 'Calcium + Vitamin D3', company: 'Genix', category: 'Tablet', purchasePrice: 14.0, salePrice: 18.0 },
-      { name: 'Co-Dafalgan Tab', formula: 'Paracetamol + Codeine', company: 'Genix', category: 'Tablet', purchasePrice: 12.0, salePrice: 16.0 },
-      { name: 'Dafalgan 500mg Tab', formula: 'Paracetamol', company: 'Genix', category: 'Tablet', purchasePrice: 4.5, salePrice: 6.0 },
-      { name: 'Folic Plus Tab', formula: 'Folic Acid + B12 + Iron', company: 'Genix', category: 'Tablet', purchasePrice: 11.0, salePrice: 14.5 },
-      { name: 'Gynovit Cap', formula: 'Multivitamin + Minerals', company: 'Genix', category: 'Capsule', purchasePrice: 18.0, salePrice: 23.0 },
-      { name: 'Maxpro 20mg Cap', formula: 'Esomeprazole', company: 'Genix', category: 'Capsule', purchasePrice: 22.0, salePrice: 28.0 },
-      { name: 'Maxpro 40mg Cap', formula: 'Esomeprazole', company: 'Genix', category: 'Capsule', purchasePrice: 34.0, salePrice: 42.0 },
-      { name: 'Maxpro 40mg Inj', formula: 'Esomeprazole IV', company: 'Genix', category: 'Injection', purchasePrice: 295.0, salePrice: 365.0 },
-      { name: 'Nutri-D Cap', formula: 'Vitamin D3', company: 'Genix', category: 'Capsule', purchasePrice: 65.0, salePrice: 82.0 },
-      { name: 'Zedac 150mg Tab', formula: 'Ranitidine', company: 'Genix', category: 'Tablet', purchasePrice: 7.5, salePrice: 10.0 },
 
-      // --- 18. Helix / Wilson's / Atco / Barrett Hodgson / Sante ---
-      { name: 'Helix-Cef 400mg Cap', formula: 'Cefixime', company: 'Helix', category: 'Capsule', purchasePrice: 70.0, salePrice: 88.0 },
-      { name: 'Loxon 20mg Cap', formula: 'Omeprazole', company: 'Helix', category: 'Capsule', purchasePrice: 17.0, salePrice: 22.0 },
-      { name: 'Azitma 500mg Tab', formula: 'Azithromycin', company: 'Barrett Hodgson', category: 'Tablet', purchasePrice: 42.0, salePrice: 54.0 },
-      { name: 'Azitma Syrup', formula: 'Azithromycin', company: 'Barrett Hodgson', category: 'Syrup', purchasePrice: 245.0, salePrice: 300.0 },
-      { name: 'BHI-Cef 400mg Cap', formula: 'Cefixime', company: 'Barrett Hodgson', category: 'Capsule', purchasePrice: 74.0, salePrice: 92.0 },
-      { name: 'Ascard 75mg Tab', formula: 'Aspirin EC', company: 'Atco', category: 'Tablet', purchasePrice: 3.0, salePrice: 4.0 },
-      { name: 'Ascard Plus 75/75 Tab', formula: 'Aspirin + Clopidogrel', company: 'Atco', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Atco-Cef 400mg Cap', formula: 'Cefixime', company: 'Atco', category: 'Capsule', purchasePrice: 70.0, salePrice: 88.0 },
-      { name: 'Ceroxim 500mg Tab', formula: 'Cefuroxime', company: 'Sante', category: 'Tablet', purchasePrice: 58.0, salePrice: 74.0 },
-      { name: 'Ezo 20mg Cap', formula: 'Esomeprazole', company: 'Sante', category: 'Capsule', purchasePrice: 21.0, salePrice: 27.0 },
-      { name: 'Ezo 40mg Cap', formula: 'Esomeprazole', company: 'Sante', category: 'Capsule', purchasePrice: 32.0, salePrice: 40.0 },
-      { name: 'Get-D3 200000 IU Cap', formula: 'Cholecalciferol', company: 'Wilson\'s', category: 'Capsule', purchasePrice: 175.0, salePrice: 220.0 },
-      { name: 'Kiddi-D Drops', formula: 'Vitamin D3', company: 'Wilson\'s', category: 'Drops', purchasePrice: 145.0, salePrice: 180.0 },
-
-      // --- 19. Novo Nordisk / AstraZeneca / Roche / Eli Lilly / MSD ---
+      // --- Novo Nordisk / AstraZeneca / MSD ---
       { name: 'NovoRapid FlexPen Inj', formula: 'Insulin Aspart', company: 'Novo Nordisk', category: 'Injection', purchasePrice: 1580.0, salePrice: 1880.0 },
       { name: 'Mixtard 30 FlexPen Inj', formula: 'Biphasic Insulin Aspart', company: 'Novo Nordisk', category: 'Injection', purchasePrice: 1490.0, salePrice: 1780.0 },
-      { name: 'Tresiba FlexTouch Inj', formula: 'Insulin Degludec', company: 'Novo Nordisk', category: 'Injection', purchasePrice: 2350.0, salePrice: 2780.0 },
-      { name: 'Ozempic 0.25/0.5mg Pen', formula: 'Semaglutide', company: 'Novo Nordisk', category: 'Injection', purchasePrice: 18500.0, salePrice: 21500.0 },
-      { name: 'Nexium MUPS 20mg Tab', formula: 'Esomeprazole', company: 'AstraZeneca', category: 'Tablet', purchasePrice: 38.0, salePrice: 48.0 },
-      { name: 'Nexium MUPS 40mg Tab', formula: 'Esomeprazole', company: 'AstraZeneca', category: 'Tablet', purchasePrice: 54.0, salePrice: 68.0 },
       { name: 'Crestor 10mg Tab', formula: 'Rosuvastatin', company: 'AstraZeneca', category: 'Tablet', purchasePrice: 48.0, salePrice: 60.0 },
-      { name: 'Crestor 20mg Tab', formula: 'Rosuvastatin', company: 'AstraZeneca', category: 'Tablet', purchasePrice: 74.0, salePrice: 92.0 },
-      { name: 'Brilinta 90mg Tab', formula: 'Ticagrelor', company: 'AstraZeneca', category: 'Tablet', purchasePrice: 68.0, salePrice: 85.0 },
       { name: 'Symbicort Turbuhaler', formula: 'Budesonide + Formoterol', company: 'AstraZeneca', category: 'Inhaler', purchasePrice: 1850.0, salePrice: 2200.0 },
-      { name: 'Januvia 50mg Tab', formula: 'Sitagliptin', company: 'MSD', category: 'Tablet', purchasePrice: 58.0, salePrice: 74.0 },
       { name: 'Januvia 100mg Tab', formula: 'Sitagliptin', company: 'MSD', category: 'Tablet', purchasePrice: 88.0, salePrice: 110.0 },
-      { name: 'Janumet 50/500 Tab', formula: 'Sitagliptin + Metformin', company: 'MSD', category: 'Tablet', purchasePrice: 56.0, salePrice: 70.0 },
-      { name: 'Janumet 50/1000 Tab', formula: 'Sitagliptin + Metformin', company: 'MSD', category: 'Tablet', purchasePrice: 64.0, salePrice: 80.0 },
-      { name: 'Humulin 70/30 Vial', formula: 'Human Insulin', company: 'Eli Lilly', category: 'Injection', purchasePrice: 1150.0, salePrice: 1380.0 },
-
-      // --- 20. A-Z Extra Common Pharmacy Items (Antifungals, Antivirals, Urology, Eye/Ear, OTC) ---
-      { name: 'Acyclovir 200mg Tab', formula: 'Acyclovir', company: 'GSK', category: 'Tablet', purchasePrice: 16.0, salePrice: 21.0 },
-      { name: 'Acyclovir 400mg Tab', formula: 'Acyclovir', company: 'GSK', category: 'Tablet', purchasePrice: 26.0, salePrice: 34.0 },
-      { name: 'Acyclovir Cream 5g', formula: 'Acyclovir', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Albendazole 200mg Tab', formula: 'Albendazole', company: 'Sanofi', category: 'Tablet', purchasePrice: 24.0, salePrice: 32.0 },
-      { name: 'Albendazole Suspension', formula: 'Albendazole', company: 'Sanofi', category: 'Syrup', purchasePrice: 95.0, salePrice: 120.0 },
-      { name: 'Betadine Solution 60ml', formula: 'Povidone-Iodine', company: 'Brookes', category: 'Other', purchasePrice: 130.0, salePrice: 160.0 },
-      { name: 'Calamine Lotion 120ml', formula: 'Calamine + Zinc Oxide', company: 'Herbion', category: 'Other', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Chloramphenicol Eye Drops', formula: 'Chloramphenicol', company: 'Alcon', category: 'Drops', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Ciprofloxacin Eye Drops', formula: 'Ciprofloxacin', company: 'Alcon', category: 'Drops', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Dexamethasone Eye Drops', formula: 'Dexamethasone', company: 'Alcon', category: 'Drops', purchasePrice: 175.0, salePrice: 218.0 },
-      { name: 'Econazole Cream', formula: 'Econazole Nitrate', company: 'Sami Pharma', category: 'Cream/Ointment', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Fluconazole 150mg Cap', formula: 'Fluconazole', company: 'Getz Pharma', category: 'Capsule', purchasePrice: 115.0, salePrice: 145.0 },
-      { name: 'Hydroquinone Cream', formula: 'Hydroquinone', company: 'Brookes', category: 'Cream/Ointment', purchasePrice: 175.0, salePrice: 220.0 },
-      { name: 'Itraconazole 100mg Cap', formula: 'Itraconazole', company: 'Highnoon', category: 'Capsule', purchasePrice: 85.0, salePrice: 110.0 },
-      { name: 'Ketoconazole Cream', formula: 'Ketoconazole', company: 'Ferozsons', category: 'Cream/Ointment', purchasePrice: 165.0, salePrice: 205.0 },
-      { name: 'Lignocaine Gel 2%', formula: 'Lidocaine Topical', company: 'Searle', category: 'Cream/Ointment', purchasePrice: 125.0, salePrice: 155.0 },
-      { name: 'Mupirocin Ointment 15g', formula: 'Mupirocin', company: 'GSK', category: 'Cream/Ointment', purchasePrice: 340.0, salePrice: 415.0 },
-      { name: 'Normal Saline 0.9% 500ml', formula: 'Sodium Chloride IV', company: 'Bosch', category: 'Injection', purchasePrice: 110.0, salePrice: 140.0 },
-      { name: 'ORS WHO Sachet', formula: 'Oral Rehydration Salts', company: 'Searle', category: 'Sachet', purchasePrice: 22.0, salePrice: 30.0 },
-      { name: 'Permethrin Lotion 5%', formula: 'Permethrin Scabies', company: 'Herbion', category: 'Other', purchasePrice: 185.0, salePrice: 230.0 },
-      { name: 'Ringer Lactate 500ml', formula: 'Compound Sodium Lactate IV', company: 'Bosch', category: 'Injection', purchasePrice: 120.0, salePrice: 150.0 },
-      { name: 'Saline Nasal Spray', formula: 'Sodium Chloride Spray', company: 'Highnoon', category: 'Drops', purchasePrice: 145.0, salePrice: 180.0 },
-      { name: 'Silver Sulfadiazine Cream', formula: 'Burn Care Cream', company: 'Brookes', category: 'Cream/Ointment', purchasePrice: 175.0, salePrice: 220.0 },
-      { name: 'Terbinafine 250mg Tab', formula: 'Terbinafine', company: 'Novartis', category: 'Tablet', purchasePrice: 68.0, salePrice: 86.0 },
-      { name: 'Xylocaine 2% Inj', formula: 'Lidocaine Local Anesthetic', company: 'Barrett Hodgson', category: 'Injection', purchasePrice: 65.0, salePrice: 85.0 },
-      { name: 'Zinc Sulphate Syrup', formula: 'Zinc Supplement', company: 'Searle', category: 'Syrup', purchasePrice: 125.0, salePrice: 155.0 },
+      { name: 'Janumet 50/500 Tab', formula: 'Sitagliptin + Metformin', company: 'MSD', category: 'Tablet', purchasePrice: 56.0, salePrice: 70.0 }
     ];
 
-    // Keep backwards-compatible alias
-    const MASTER_CATALOG = MASTER_MEDICINE_CATALOG;
-
-    // Build default inventory from popular catalog items so store is ready immediately
+    // Seed 60 popular Pakistani medicines into default inventory if localStorage is empty
     const defaultInventory = MASTER_MEDICINE_CATALOG.slice(0, 60).map((m, i) => ({
       id: `med-def-${i + 1}`,
       name: m.name,
@@ -1421,12 +1238,13 @@
       company: m.company || 'General',
       category: m.category || 'Tablet',
       expiry: '12/2027',
-      qty: 25,
+      qty: i < 5 ? 0 : (i < 12 ? 6 : 25),
       purchasePrice: m.purchasePrice,
       salePrice: m.salePrice
     }));
 
     // Global State
+    let securityConfig = JSON.parse(JSON.stringify(defaultSecurityConfig));
     let inventory = [];
     let salesHistory = [];
     let invoiceCounter = 1001;
@@ -1439,92 +1257,51 @@
     let isProfitUnlocked = false;
     let pendingPinAction = null;
 
+    // Edit Bill State
+    let editingSaleId = null;
+    let editingBillItems = [];
+    let editingBillOrigQtyMap = {};
+    let ebSelectedMed = null;
+    let ebDropdownMatches = [];
+    let ebDropdownActiveIdx = -1;
+
     // Initialize App
     document.addEventListener('DOMContentLoaded', () => {
-      localStorage.removeItem(STORAGE_AUTH_KEY);
       loadData();
       updateDateDisplay();
       populateCompanyFilters();
       setupKeyboardShortcuts();
       setupLiveMedicineSearch();
+      setupEditBillMedicineSearch();
       checkAuthSession();
-      switchTab('dashboard');
+      switchTab('dashboard', true);
       refreshAllViews();
     });
 
-    function populateCompanyFilters() {
-      const companies = Array.from(new Set([
-        ...MASTER_MEDICINE_CATALOG.map(m => m.company),
-        ...inventory.map(m => m.company)
-      ].filter(Boolean))).sort();
-
-      const dl = document.getElementById('company-list');
-      if (dl) {
-        dl.innerHTML = companies.map(c => `<option value="${escapeHtml(c)}">`).join('');
-      }
-
-      const invSel = document.getElementById('inv-company-filter');
-      if (invSel) {
-        const prev = invSel.value;
-        invSel.innerHTML = `<option value="">All Companies</option>` +
-          companies.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-        invSel.value = prev;
-      }
-
-      const catSel = document.getElementById('cat-company-filter');
-      if (catSel) {
-        const prev = catSel.value;
-        catSel.innerHTML = `<option value="">All Companies</option>` +
-          companies.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-        catSel.value = prev;
-      }
-    }
-
-    function checkAuthSession() {
-      const isLoggedIn = localStorage.getItem(STORAGE_AUTH_KEY) === 'true';
-      const loginScreen = document.getElementById('login-screen');
-      if (isLoggedIn) {
-        loginScreen.classList.add('hidden');
-      } else {
-        loginScreen.classList.remove('hidden');
-        setTimeout(() => document.getElementById('login-username')?.focus(), 50);
-      }
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const user = document.getElementById('login-username').value.trim();
-      const pass = document.getElementById('login-password').value.trim();
-      const errorEl = document.getElementById('login-error');
-
-      if (user === VALID_USER && pass === VALID_PASS) {
-        localStorage.setItem(STORAGE_AUTH_KEY, 'true');
-        errorEl.classList.add('hidden');
-        document.getElementById('login-form').reset();
-        document.getElementById('login-screen').classList.add('hidden');
-        showToast('Welcome back!');
-      } else {
-        errorEl.classList.remove('hidden');
-        document.getElementById('login-password').value = '';
-        document.getElementById('login-password').focus();
-      }
-    }
-
-    function handleLogout() {
-      localStorage.removeItem(STORAGE_AUTH_KEY);
-      document.getElementById('login-error').classList.add('hidden');
-      document.getElementById('login-form').reset();
-      document.getElementById('login-screen').classList.remove('hidden');
-      setTimeout(() => document.getElementById('login-username')?.focus(), 50);
-    }
-
     function loadData() {
+      try {
+        const savedSec = localStorage.getItem(STORAGE_SECURITY_KEY);
+        if (savedSec) {
+          const parsed = JSON.parse(savedSec);
+          securityConfig = {
+            loginUser: parsed.loginUser || 'awais',
+            loginPass: parsed.loginPass || '123',
+            tabLocks: { ...defaultSecurityConfig.tabLocks, ...(parsed.tabLocks || {}) },
+            tabPasswords: { ...defaultSecurityConfig.tabPasswords, ...(parsed.tabPasswords || {}) }
+          };
+        } else {
+          saveSecurityConfig();
+        }
+      } catch (e) {
+        securityConfig = JSON.parse(JSON.stringify(defaultSecurityConfig));
+      }
+
       try {
         const savedInv = localStorage.getItem(STORAGE_INV_KEY);
         if (savedInv) {
           inventory = JSON.parse(savedInv);
         } else {
-          inventory = migrateLegacyInventory() || JSON.parse(JSON.stringify(defaultInventory));
+          inventory = JSON.parse(JSON.stringify(defaultInventory));
           saveInventory();
         }
       } catch (err) {
@@ -1542,19 +1319,8 @@
       invoiceCounter = savedCounter ? parseInt(savedCounter, 10) : 1001;
     }
 
-    // Carry over stock saved by the previous version, which had no company or formula fields.
-    // The old copy is left in place as a backup.
-    function migrateLegacyInventory() {
-      const legacy = localStorage.getItem(LEGACY_STORAGE_INV_KEY);
-      if (!legacy) return null;
-      return JSON.parse(legacy).map(m => {
-        const match = MASTER_MEDICINE_CATALOG.find(c => c.name.toLowerCase() === m.name.toLowerCase());
-        return {
-          ...m,
-          formula: m.formula || match?.formula || '',
-          company: m.company || match?.company || 'General'
-        };
-      });
+    function saveSecurityConfig() {
+      localStorage.setItem(STORAGE_SECURITY_KEY, JSON.stringify(securityConfig));
     }
 
     function saveInventory() {
@@ -1587,8 +1353,61 @@
       }, 2800);
     }
 
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.classList.toggle('text-brand-600', isHidden);
+      btn.classList.toggle('text-slate-400', !isHidden);
+    }
+
+    // ==========================================
+    // AUTHENTICATION
+    // ==========================================
+    function checkAuthSession() {
+      const isLoggedIn = localStorage.getItem(STORAGE_AUTH_KEY) === 'true';
+      const loginScreen = document.getElementById('login-screen');
+      if (isLoggedIn) {
+        loginScreen.classList.add('hidden');
+      } else {
+        loginScreen.classList.remove('hidden');
+        setTimeout(() => document.getElementById('login-username')?.focus(), 50);
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+
+      if (user === securityConfig.loginUser && pass === securityConfig.loginPass) {
+        localStorage.setItem(STORAGE_AUTH_KEY, 'true');
+        errorEl.classList.add('hidden');
+        document.getElementById('login-form').reset();
+        document.getElementById('login-screen').classList.add('hidden');
+        showToast('Welcome back!');
+      } else {
+        errorEl.classList.remove('hidden');
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-password').focus();
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('login-screen').classList.remove('hidden');
+      setTimeout(() => document.getElementById('login-username')?.focus(), 50);
+    }
+
+    // ==========================================
+    // NAVIGATION & PER-TAB LOCKING
+    // ==========================================
     function switchTab(tabId, skipPin = false) {
-      if (!skipPin && (tabId === 'stock-in' || tabId === 'inventory')) {
+      if (!skipPin && securityConfig.tabLocks && securityConfig.tabLocks[tabId]) {
         requestPinUnlock(tabId);
         return;
       }
@@ -1599,19 +1418,19 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.tab === tabId) {
-          btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-brand-600 text-white shadow-sm';
+          btn.className = 'nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-1 bg-brand-600 text-white shadow-sm';
         } else {
-          btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+          btn.className = 'nav-btn px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1 text-slate-600 hover:bg-slate-100';
         }
       });
 
       refreshAllViews();
 
-      if (tabId === 'stock-in') {
-        setTimeout(() => document.getElementById('si-name')?.focus(), 50);
-      } else if (tabId === 'dispense') {
+      if (tabId === 'dispense') {
         document.getElementById('bill-invoice-no').textContent = `INV-${invoiceCounter}`;
         setTimeout(() => document.getElementById('bill-med-search')?.focus(), 50);
+      } else if (tabId === 'stock-in') {
+        setTimeout(() => document.getElementById('si-name')?.focus(), 50);
       } else if (tabId === 'inventory') {
         setTimeout(() => document.getElementById('inv-search')?.focus(), 50);
       } else if (tabId === 'catalog') {
@@ -1630,16 +1449,35 @@
       renderInventory();
       renderCatalog();
       renderSalesHistory();
-      document.getElementById('bill-invoice-no').textContent = `INV-${invoiceCounter}`;
+      renderProfit();
+      renderSecurityTab();
+      const invEl = document.getElementById('bill-invoice-no');
+      if (invEl) invEl.textContent = `INV-${invoiceCounter}`;
     }
 
     // ==========================================
     // 1. DASHBOARD
     // ==========================================
+    function handleDashboardProfitClick() {
+      if (isProfitUnlocked) {
+        isProfitUnlocked = false;
+        renderDashboard();
+        showToast('Profit hidden', 'info');
+      } else if (securityConfig.tabLocks['profit']) {
+        requestPinUnlock('dashboard-profit');
+      } else {
+        isProfitUnlocked = true;
+        renderDashboard();
+      }
+    }
+
     function renderDashboard() {
       const totalMeds = inventory.length;
       const totalUnits = inventory.reduce((sum, m) => sum + (parseInt(m.qty, 10) || 0), 0);
-      const lowStockItems = inventory.filter(m => m.qty <= 10);
+      const lowStockItems = inventory
+        .filter(m => m.qty <= 10)
+        .sort((a, b) => a.qty - b.qty);
+      const outOfStockCount = lowStockItems.filter(m => m.qty === 0).length;
 
       const todayStr = new Date().toLocaleDateString('en-PK');
       const todaySales = salesHistory
@@ -1648,28 +1486,24 @@
 
       const todayProfit = salesHistory
         .filter(s => new Date(s.timestamp).toLocaleDateString('en-PK') === todayStr)
-        .reduce((sum, s) => {
-          if (typeof s.totalProfit === 'number') return sum + s.totalProfit;
-          const itemsProfit = (s.items || []).reduce((p, item) => {
-            const cost = item.purchasePrice || 0;
-            return p + ((item.unitPrice - cost) * item.qty);
-          }, 0);
-          return sum + (itemsProfit - (s.discount || 0));
-        }, 0);
+        .reduce((sum, s) => sum + getSaleProfit(s), 0);
 
       document.getElementById('kpi-total-medicines').textContent = totalMeds;
       document.getElementById('kpi-total-units').textContent = totalUnits.toLocaleString();
       document.getElementById('kpi-low-stock').textContent = lowStockItems.length;
+      document.getElementById('kpi-low-stock-hint').textContent = `${outOfStockCount} out of stock`;
       document.getElementById('kpi-today-sales').textContent = `Rs. ${todaySales.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 
+      const profitLocked = !!(securityConfig.tabLocks && securityConfig.tabLocks['profit']);
+      const showProfit = !profitLocked || isProfitUnlocked;
       const profitEl = document.getElementById('kpi-today-profit');
       const profitHint = document.getElementById('kpi-profit-hint');
-      if (isProfitUnlocked) {
+      if (showProfit) {
         profitEl.textContent = `Rs. ${todayProfit.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
-        profitHint.textContent = 'Unlocked (click to hide)';
+        profitHint.textContent = profitLocked ? 'Unlocked (click to hide)' : 'Live today profit';
       } else {
         profitEl.textContent = '••••';
-        profitHint.textContent = 'Click & enter PIN';
+        profitHint.textContent = 'Click to unlock';
       }
 
       const recentContainer = document.getElementById('dashboard-recent-sales');
@@ -1700,34 +1534,64 @@
               <p class="text-sm font-semibold text-slate-900">${escapeHtml(m.name)}</p>
               <p class="text-xs text-slate-500">${escapeHtml(m.company || 'General')} • ${escapeHtml(m.category)} • Sale: Rs. ${m.salePrice}</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${m.qty === 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">
-              ${m.qty === 0 ? 'Out of Stock' : m.qty + ' left'}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${m.qty === 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">
+                ${m.qty === 0 ? 'Out of Stock' : m.qty + ' left'}
+              </span>
+              <button onclick="quickRestockMedicine('${m.id}')" class="text-xs px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold transition">Restock</button>
+            </div>
           </div>
         `).join('');
       }
     }
 
-    // ==========================================
-    // 2. STOCK IN (Keyboard-driven)
-    // ==========================================
-    function renderMedicineDatalist() {
-      const dl = document.getElementById('existing-medicines-list');
-      const names = Array.from(new Set([
-        ...inventory.map(m => m.name),
-        ...MASTER_MEDICINE_CATALOG.map(m => m.name)
-      ]));
-      dl.innerHTML = names.map(name => `<option value="${escapeHtml(name)}">`).join('');
+    function quickRestockMedicine(medId) {
+      const med = inventory.find(m => m.id === medId);
+      if (!med) return;
+      document.getElementById('si-name').value = med.name;
+      document.getElementById('si-company').value = med.company || '';
+      document.getElementById('si-category').value = med.category || 'Tablet';
+      document.getElementById('si-expiry').value = med.expiry || '';
+      document.getElementById('si-purchase-price').value = med.purchasePrice || '';
+      document.getElementById('si-sale-price').value = med.salePrice || '';
+      document.getElementById('si-qty').value = 20;
+      switchTab('stock-in');
+      setTimeout(() => {
+        const qtyInput = document.getElementById('si-qty');
+        qtyInput?.focus();
+        qtyInput?.select();
+      }, 60);
     }
 
+    function getSaleCost(s) {
+      if (typeof s.totalCost === 'number') return s.totalCost;
+      return (s.items || []).reduce((sum, item) => sum + ((parseFloat(item.purchasePrice) || 0) * (item.qty || 0)), 0);
+    }
+
+    function getSaleProfit(s) {
+      if (typeof s.totalProfit === 'number') return s.totalProfit;
+      return (parseFloat(s.grandTotal) || 0) - getSaleCost(s);
+    }
+
+    // ==========================================
+    // KEYBOARD SHORTCUTS (Alt+1 to Alt+8)
+    // ==========================================
     function setupKeyboardShortcuts() {
-      // Global keyboard shortcuts (Alt+1..6 tabs, F9 / Ctrl+Enter confirm, Escape close modals)
       document.addEventListener('keydown', (e) => {
         const loginScreen = document.getElementById('login-screen');
         if (loginScreen && !loginScreen.classList.contains('hidden')) return;
 
         if (e.altKey) {
-          const tabMap = { '1': 'dashboard', '2': 'stock-in', '3': 'dispense', '4': 'inventory', '5': 'catalog', '6': 'history' };
+          const tabMap = {
+            '1': 'dashboard',
+            '2': 'dispense',
+            '3': 'stock-in',
+            '4': 'inventory',
+            '5': 'catalog',
+            '6': 'history',
+            '7': 'profit',
+            '8': 'security'
+          };
           if (tabMap[e.key]) {
             e.preventDefault();
             switchTab(tabMap[e.key]);
@@ -1738,6 +1602,8 @@
         if (e.key === 'Escape') {
           if (!document.getElementById('pin-modal').classList.contains('hidden')) {
             closePinModal();
+          } else if (!document.getElementById('edit-bill-modal').classList.contains('hidden')) {
+            closeEditBillModal();
           } else if (!document.getElementById('receipt-modal').classList.contains('hidden')) {
             closeReceiptModal();
           } else if (!document.getElementById('edit-modal').classList.contains('hidden')) {
@@ -1758,7 +1624,6 @@
         }
       });
 
-      // Enter navigation flow inside Stock In form
       const siOrder = ['si-name', 'si-company', 'si-category', 'si-expiry', 'si-qty', 'si-purchase-price', 'si-sale-price'];
       siOrder.forEach((id, idx) => {
         const el = document.getElementById(id);
@@ -1775,11 +1640,10 @@
         });
       });
 
-      // Auto-fill company/category/price from inventory or Master Catalog
       document.getElementById('si-name').addEventListener('change', (e) => {
         const q = e.target.value.trim().toLowerCase();
         const match = inventory.find(m => m.name.toLowerCase() === q) ||
-                      MASTER_CATALOG.find(m => m.name.toLowerCase() === q);
+                      MASTER_MEDICINE_CATALOG.find(m => m.name.toLowerCase() === q);
         if (match) {
           document.getElementById('si-company').value = match.company || '';
           document.getElementById('si-category').value = match.category || 'Tablet';
@@ -1804,134 +1668,8 @@
       });
     }
 
-    function readStockInForm() {
-      const name = document.getElementById('si-name').value.trim();
-      const company = document.getElementById('si-company').value.trim() || 'General';
-      const category = document.getElementById('si-category').value;
-      const expiry = document.getElementById('si-expiry').value.trim();
-      const qty = parseInt(document.getElementById('si-qty').value, 10);
-      const purchasePrice = parseFloat(document.getElementById('si-purchase-price').value) || 0;
-      const salePrice = parseFloat(document.getElementById('si-sale-price').value);
-
-      if (!name) {
-        showToast('Please enter Medicine Name', 'error');
-        document.getElementById('si-name').focus();
-        return null;
-      }
-      if (!qty || qty <= 0) {
-        showToast('Please enter a valid Quantity', 'error');
-        document.getElementById('si-qty').focus();
-        return null;
-      }
-      if (isNaN(salePrice) || salePrice < 0) {
-        showToast('Please enter a valid Sale Price', 'error');
-        document.getElementById('si-sale-price').focus();
-        return null;
-      }
-
-      return { name, company, category, expiry, qty, purchasePrice, salePrice };
-    }
-
-    function clearStockInForm() {
-      document.getElementById('si-name').value = '';
-      document.getElementById('si-company').value = '';
-      document.getElementById('si-expiry').value = '';
-      document.getElementById('si-qty').value = '';
-      document.getElementById('si-purchase-price').value = '';
-      document.getElementById('si-sale-price').value = '';
-      document.getElementById('si-name').focus();
-    }
-
-    function addStockToQueue() {
-      const item = readStockInForm();
-      if (!item) return;
-      stockInQueue.push(item);
-      clearStockInForm();
-      renderStockInQueue();
-      showToast(`Added "${item.name}" to queue`, 'info');
-    }
-
-    function addSingleStockDirect() {
-      const item = readStockInForm();
-      if (!item) return;
-      applyStockInItem(item);
-      saveInventory();
-      clearStockInForm();
-      refreshAllViews();
-      showToast(`Stock updated for "${item.name}"!`);
-    }
-
-    function applyStockInItem(item) {
-      const existing = inventory.find(m => m.name.toLowerCase() === item.name.toLowerCase());
-      if (existing) {
-        existing.qty = parseInt(existing.qty, 10) + item.qty;
-        existing.company = item.company || existing.company || 'General';
-        existing.category = item.category;
-        if (item.expiry) existing.expiry = item.expiry;
-        if (item.purchasePrice > 0) existing.purchasePrice = item.purchasePrice;
-        existing.salePrice = item.salePrice;
-      } else {
-        inventory.push({
-          id: 'med-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-          name: item.name,
-          formula: item.formula || '',
-          company: item.company || 'General',
-          category: item.category,
-          expiry: item.expiry || '12/2027',
-          qty: item.qty,
-          purchasePrice: item.purchasePrice,
-          salePrice: item.salePrice
-        });
-      }
-    }
-
-    function confirmStockIn() {
-      if (stockInQueue.length === 0) return;
-      stockInQueue.forEach(item => applyStockInItem(item));
-      const count = stockInQueue.length;
-      stockInQueue = [];
-      saveInventory();
-      refreshAllViews();
-      showToast(`${count} item(s) confirmed & added to inventory!`);
-    }
-
-    function removeStockQueueItem(index) {
-      stockInQueue.splice(index, 1);
-      renderStockInQueue();
-    }
-
-    function renderStockInQueue() {
-      const tbody = document.getElementById('si-queue-tbody');
-      const countEl = document.getElementById('si-queue-count');
-      const btn = document.getElementById('btn-confirm-stock-in');
-
-      countEl.textContent = `${stockInQueue.length} item(s) waiting to be saved`;
-      btn.disabled = stockInQueue.length === 0;
-
-      if (stockInQueue.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">No items queued yet. Add medicines on the left form or from the Catalog.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = stockInQueue.map((item, idx) => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3 px-4">
-            <p class="font-semibold text-slate-900">${escapeHtml(item.name)}</p>
-            <p class="text-xs text-slate-500">${escapeHtml(item.company || 'General')}</p>
-          </td>
-          <td class="py-3 px-4 text-slate-600">${escapeHtml(item.category)}</td>
-          <td class="py-3 px-4 text-right font-bold text-brand-700">${item.qty}</td>
-          <td class="py-3 px-4 text-right text-slate-600">Rs. ${item.purchasePrice.toFixed(2)}</td>
-          <td class="py-3 px-4 text-right font-semibold text-slate-900">Rs. ${item.salePrice.toFixed(2)}</td>
-          <td class="py-3 px-4 text-center">
-            <button onclick="removeStockQueueItem(${idx})" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition text-xs font-semibold">Remove</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
     // ==========================================
-    // 3. PATIENT DISPENSE / BILLING
+    // 2. DISPENSE / PATIENT BILLING
     // ==========================================
     function setupLiveMedicineSearch() {
       const searchInput = document.getElementById('bill-med-search');
@@ -2146,6 +1884,7 @@
         subtotal,
         discount,
         grandTotal,
+        totalCost,
         totalProfit
       };
 
@@ -2199,7 +1938,171 @@
     }
 
     // ==========================================
-    // 4. STOCK INVENTORY
+    // 3. STOCK IN
+    // ==========================================
+    function populateCompanyFilters() {
+      const companies = Array.from(new Set([
+        ...MASTER_MEDICINE_CATALOG.map(m => m.company),
+        ...inventory.map(m => m.company)
+      ].filter(Boolean))).sort();
+
+      const dl = document.getElementById('company-list');
+      if (dl) dl.innerHTML = companies.map(c => `<option value="${escapeHtml(c)}">`).join('');
+
+      const invSel = document.getElementById('inv-company-filter');
+      if (invSel) {
+        const prev = invSel.value;
+        invSel.innerHTML = `<option value="">All Companies</option>` +
+          companies.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        invSel.value = prev;
+      }
+
+      const catSel = document.getElementById('cat-company-filter');
+      if (catSel) {
+        const prev = catSel.value;
+        catSel.innerHTML = `<option value="">All Companies</option>` +
+          companies.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        catSel.value = prev;
+      }
+    }
+
+    function renderMedicineDatalist() {
+      const dl = document.getElementById('existing-medicines-list');
+      const names = Array.from(new Set([
+        ...inventory.map(m => m.name),
+        ...MASTER_MEDICINE_CATALOG.map(m => m.name)
+      ]));
+      dl.innerHTML = names.map(name => `<option value="${escapeHtml(name)}">`).join('');
+    }
+
+    function readStockInForm() {
+      const name = document.getElementById('si-name').value.trim();
+      const company = document.getElementById('si-company').value.trim() || 'General';
+      const category = document.getElementById('si-category').value;
+      const expiry = document.getElementById('si-expiry').value.trim();
+      const qty = parseInt(document.getElementById('si-qty').value, 10);
+      const purchasePrice = parseFloat(document.getElementById('si-purchase-price').value) || 0;
+      const salePrice = parseFloat(document.getElementById('si-sale-price').value);
+
+      if (!name) {
+        showToast('Please enter Medicine Name', 'error');
+        document.getElementById('si-name').focus();
+        return null;
+      }
+      if (!qty || qty <= 0) {
+        showToast('Please enter a valid Quantity', 'error');
+        document.getElementById('si-qty').focus();
+        return null;
+      }
+      if (isNaN(salePrice) || salePrice < 0) {
+        showToast('Please enter a valid Sale Price', 'error');
+        document.getElementById('si-sale-price').focus();
+        return null;
+      }
+
+      return { name, company, category, expiry, qty, purchasePrice, salePrice };
+    }
+
+    function clearStockInForm() {
+      document.getElementById('si-name').value = '';
+      document.getElementById('si-company').value = '';
+      document.getElementById('si-expiry').value = '';
+      document.getElementById('si-qty').value = '';
+      document.getElementById('si-purchase-price').value = '';
+      document.getElementById('si-sale-price').value = '';
+      document.getElementById('si-name').focus();
+    }
+
+    function addStockToQueue() {
+      const item = readStockInForm();
+      if (!item) return;
+      stockInQueue.push(item);
+      clearStockInForm();
+      renderStockInQueue();
+      showToast(`Added "${item.name}" to queue`, 'info');
+    }
+
+    function addSingleStockDirect() {
+      const item = readStockInForm();
+      if (!item) return;
+      applyStockInItem(item);
+      saveInventory();
+      clearStockInForm();
+      refreshAllViews();
+      showToast(`Stock updated for "${item.name}"!`);
+    }
+
+    function applyStockInItem(item) {
+      const existing = inventory.find(m => m.name.toLowerCase() === item.name.toLowerCase());
+      if (existing) {
+        existing.qty = parseInt(existing.qty, 10) + item.qty;
+        existing.company = item.company || existing.company || 'General';
+        existing.category = item.category;
+        if (item.expiry) existing.expiry = item.expiry;
+        if (item.purchasePrice > 0) existing.purchasePrice = item.purchasePrice;
+        existing.salePrice = item.salePrice;
+      } else {
+        inventory.push({
+          id: 'med-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          name: item.name,
+          formula: item.formula || '',
+          company: item.company || 'General',
+          category: item.category,
+          expiry: item.expiry || '12/2027',
+          qty: item.qty,
+          purchasePrice: item.purchasePrice,
+          salePrice: item.salePrice
+        });
+      }
+    }
+
+    function confirmStockIn() {
+      if (stockInQueue.length === 0) return;
+      stockInQueue.forEach(item => applyStockInItem(item));
+      const count = stockInQueue.length;
+      stockInQueue = [];
+      saveInventory();
+      refreshAllViews();
+      showToast(`${count} item(s) confirmed & added to inventory!`);
+    }
+
+    function removeStockQueueItem(index) {
+      stockInQueue.splice(index, 1);
+      renderStockInQueue();
+    }
+
+    function renderStockInQueue() {
+      const tbody = document.getElementById('si-queue-tbody');
+      const countEl = document.getElementById('si-queue-count');
+      const btn = document.getElementById('btn-confirm-stock-in');
+
+      countEl.textContent = `${stockInQueue.length} item(s) waiting to be saved`;
+      btn.disabled = stockInQueue.length === 0;
+
+      if (stockInQueue.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">No items queued yet. Add medicines on the left form or from the Catalog.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = stockInQueue.map((item, idx) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4">
+            <p class="font-semibold text-slate-900">${escapeHtml(item.name)}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(item.company || 'General')}</p>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(item.category)}</td>
+          <td class="py-3 px-4 text-right font-bold text-brand-700">${item.qty}</td>
+          <td class="py-3 px-4 text-right text-slate-600">Rs. ${item.purchasePrice.toFixed(2)}</td>
+          <td class="py-3 px-4 text-right font-semibold text-slate-900">Rs. ${item.salePrice.toFixed(2)}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="removeStockQueueItem(${idx})" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition text-xs font-semibold">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // 4. INVENTORY
     // ==========================================
     function renderInventory() {
       const q = (document.getElementById('inv-search')?.value || '').trim().toLowerCase();
@@ -2295,7 +2198,7 @@
     }
 
     // ==========================================
-    // 5. MASTER MEDICINE CATALOG
+    // 5. CATALOG
     // ==========================================
     function getCategoryBadgeClass(cat) {
       const map = {
@@ -2321,8 +2224,7 @@
       });
       const sortedCompanies = Object.keys(counts).sort();
 
-      const allActive = !selectedComp;
-      let html = `<button type="button" onclick="selectCatalogCompany('')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${allActive ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">All (${MASTER_MEDICINE_CATALOG.length})</button>`;
+      let html = `<button type="button" onclick="selectCatalogCompany('')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${!selectedComp ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">All (${MASTER_MEDICINE_CATALOG.length})</button>`;
       html += sortedCompanies.map(c => {
         const isActive = selectedComp === c;
         return `<button type="button" onclick="selectCatalogCompany('${c.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${isActive ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${escapeHtml(c)} (${counts[c]})</button>`;
@@ -2402,7 +2304,7 @@
     }
 
     function addCatalogItemToStockIn(catalogIdx) {
-      const m = MASTER_CATALOG[catalogIdx];
+      const m = MASTER_MEDICINE_CATALOG[catalogIdx];
       if (!m) return;
       document.getElementById('si-name').value = m.name;
       document.getElementById('si-company').value = m.company;
@@ -2410,7 +2312,7 @@
       document.getElementById('si-purchase-price').value = m.purchasePrice;
       document.getElementById('si-sale-price').value = m.salePrice;
       document.getElementById('si-qty').value = 20;
-      switchTab('stock-in', true);
+      switchTab('stock-in');
       setTimeout(() => {
         const qtyInput = document.getElementById('si-qty');
         qtyInput.focus();
@@ -2420,7 +2322,7 @@
     }
 
     function quickAddCatalogToInventory(catalogIdx) {
-      const m = MASTER_CATALOG[catalogIdx];
+      const m = MASTER_MEDICINE_CATALOG[catalogIdx];
       if (!m) return;
       applyStockInItem({
         name: m.name,
@@ -2438,7 +2340,7 @@
     }
 
     // ==========================================
-    // 6. SALES HISTORY
+    // 6. PATIENT HISTORY (ONLY patient bills)
     // ==========================================
     function renderSalesHistory() {
       const q = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
@@ -2449,7 +2351,7 @@
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">No sales history found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">No patient history found.</td></tr>`;
         return;
       }
 
@@ -2459,7 +2361,10 @@
           <td class="py-3 px-4 font-mono font-bold text-brand-700">${sale.invoiceNo}</td>
           <td class="py-3 px-4 text-center text-slate-600">${sale.items.length}</td>
           <td class="py-3 px-4 text-right font-bold text-emerald-700">Rs. ${sale.grandTotal.toFixed(2)}</td>
-          <td class="py-3 px-4 text-center">
+          <td class="py-3 px-4 text-center whitespace-nowrap space-x-1">
+            <button onclick="openEditBillModal('${sale.id}')" class="px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
+              Edit Bill
+            </button>
             <button onclick="openReceiptById('${sale.id}')" class="px-3 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold transition">
               View / Reprint
             </button>
@@ -2468,38 +2373,527 @@
       `).join('');
     }
 
-    // Utility to prevent XSS
-    function escapeHtml(text) {
-      if (!text) return '';
-      return text.toString()
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+    // ==========================================
+    // 6b. EDIT BILL FEATURE (History Tab)
+    // ==========================================
+    function getAvailableStockForEdit(medId) {
+      const invMed = inventory.find(m => m.id === medId);
+      const inInv = invMed ? (parseInt(invMed.qty, 10) || 0) : 0;
+      const origInBill = editingBillOrigQtyMap[medId] || 0;
+      return inInv + origInBill;
+    }
+
+    function openEditBillModal(saleId) {
+      const sale = salesHistory.find(s => s.id === saleId);
+      if (!sale) return;
+
+      editingSaleId = sale.id;
+      editingBillItems = JSON.parse(JSON.stringify(sale.items || []));
+      editingBillOrigQtyMap = {};
+      editingBillItems.forEach(item => {
+        editingBillOrigQtyMap[item.medId] = (editingBillOrigQtyMap[item.medId] || 0) + (parseInt(item.qty, 10) || 0);
+      });
+
+      ebSelectedMed = null;
+      document.getElementById('eb-invoice-no').textContent = sale.invoiceNo;
+      document.getElementById('eb-datetime').textContent = new Date(sale.timestamp).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' });
+      document.getElementById('eb-discount').value = sale.discount || 0;
+      document.getElementById('eb-med-search').value = '';
+      document.getElementById('eb-med-qty').value = 1;
+      document.getElementById('eb-med-dropdown').classList.add('hidden');
+      document.getElementById('eb-selected-info').classList.add('hidden');
+
+      renderEditBillItems();
+      document.getElementById('edit-bill-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('eb-med-search')?.focus(), 50);
+    }
+
+    function closeEditBillModal() {
+      editingSaleId = null;
+      editingBillItems = [];
+      editingBillOrigQtyMap = {};
+      ebSelectedMed = null;
+      document.getElementById('edit-bill-modal').classList.add('hidden');
+    }
+
+    function setupEditBillMedicineSearch() {
+      const searchInput = document.getElementById('eb-med-search');
+      const dropdown = document.getElementById('eb-med-dropdown');
+      if (!searchInput || !dropdown) return;
+
+      function renderEbDropdown() {
+        if (ebDropdownMatches.length === 0) {
+          dropdown.innerHTML = `<div class="p-3 text-xs text-slate-400 text-center">No matching medicine in inventory.</div>`;
+        } else {
+          dropdown.innerHTML = ebDropdownMatches.map((m, idx) => {
+            const avail = getAvailableStockForEdit(m.id);
+            return `
+              <button type="button" data-eb-idx="${idx}" onclick="selectMedicineForEditBill('${m.id}')" class="w-full text-left px-3.5 py-2 flex items-center justify-between transition ${idx === ebDropdownActiveIdx ? 'bg-brand-100' : 'hover:bg-brand-50'} ${avail <= 0 ? 'opacity-50' : ''}">
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">${escapeHtml(m.name)}</p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(m.company || 'General')} • ${escapeHtml(m.category)} • Avail: <strong>${avail}</strong></p>
+                </div>
+                <span class="text-xs font-bold text-brand-700">Rs. ${m.salePrice}</span>
+              </button>
+            `;
+          }).join('');
+        }
+        dropdown.classList.remove('hidden');
+      }
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          dropdown.classList.add('hidden');
+          ebDropdownMatches = [];
+          ebDropdownActiveIdx = -1;
+          return;
+        }
+        ebDropdownMatches = inventory.filter(m =>
+          m.name.toLowerCase().includes(q) ||
+          (m.company && m.company.toLowerCase().includes(q)) ||
+          (m.formula && m.formula.toLowerCase().includes(q)) ||
+          m.category.toLowerCase().includes(q)
+        );
+        ebDropdownActiveIdx = ebDropdownMatches.length > 0 ? 0 : -1;
+        renderEbDropdown();
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (dropdown.classList.contains('hidden') || ebDropdownMatches.length === 0) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          ebDropdownActiveIdx = (ebDropdownActiveIdx + 1) % ebDropdownMatches.length;
+          renderEbDropdown();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          ebDropdownActiveIdx = (ebDropdownActiveIdx - 1 + ebDropdownMatches.length) % ebDropdownMatches.length;
+          renderEbDropdown();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = ebDropdownMatches[ebDropdownActiveIdx >= 0 ? ebDropdownActiveIdx : 0];
+          if (chosen) selectMedicineForEditBill(chosen.id);
+        }
+      });
+
+      document.getElementById('eb-med-qty').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addMedicineToEditBill();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+    }
+
+    function selectMedicineForEditBill(medId) {
+      const med = inventory.find(m => m.id === medId);
+      if (!med) return;
+      const avail = getAvailableStockForEdit(med.id);
+      if (avail <= 0) {
+        showToast(`"${med.name}" is Out of Stock!`, 'error');
+        return;
+      }
+
+      ebSelectedMed = med;
+      document.getElementById('eb-med-search').value = med.name;
+      document.getElementById('eb-med-dropdown').classList.add('hidden');
+      document.getElementById('eb-sel-name').textContent = med.name;
+      document.getElementById('eb-sel-stock').textContent = avail;
+      document.getElementById('eb-sel-price').textContent = `Rs. ${med.salePrice}`;
+      document.getElementById('eb-selected-info').classList.remove('hidden');
+
+      const qtyInput = document.getElementById('eb-med-qty');
+      qtyInput.value = 1;
+      qtyInput.max = avail;
+      qtyInput.focus();
+      qtyInput.select();
+    }
+
+    function addMedicineToEditBill() {
+      if (!ebSelectedMed) {
+        showToast('Please search and select a medicine first', 'error');
+        document.getElementById('eb-med-search').focus();
+        return;
+      }
+      const qty = parseInt(document.getElementById('eb-med-qty').value, 10);
+      if (!qty || qty <= 0) {
+        showToast('Enter a valid quantity', 'error');
+        return;
+      }
+
+      const avail = getAvailableStockForEdit(ebSelectedMed.id);
+      const existing = editingBillItems.find(i => i.medId === ebSelectedMed.id);
+      const alreadyQty = existing ? (parseInt(existing.qty, 10) || 0) : 0;
+
+      if (alreadyQty + qty > avail) {
+        showToast(`Only ${avail} available in stock!`, 'error');
+        return;
+      }
+
+      if (existing) {
+        existing.qty = alreadyQty + qty;
+        existing.subtotal = existing.qty * existing.unitPrice;
+      } else {
+        editingBillItems.push({
+          medId: ebSelectedMed.id,
+          name: ebSelectedMed.name,
+          company: ebSelectedMed.company || 'General',
+          qty: qty,
+          purchasePrice: parseFloat(ebSelectedMed.purchasePrice) || 0,
+          unitPrice: parseFloat(ebSelectedMed.salePrice) || 0,
+          subtotal: qty * (parseFloat(ebSelectedMed.salePrice) || 0)
+        });
+      }
+
+      ebSelectedMed = null;
+      document.getElementById('eb-med-search').value = '';
+      document.getElementById('eb-med-qty').value = 1;
+      document.getElementById('eb-selected-info').classList.add('hidden');
+      renderEditBillItems();
+    }
+
+    function updateEditBillItemQty(index, newQtyVal) {
+      const item = editingBillItems[index];
+      if (!item) return;
+      const qty = parseInt(newQtyVal, 10);
+      if (!qty || qty < 1) {
+        renderEditBillItems();
+        return;
+      }
+      const avail = getAvailableStockForEdit(item.medId);
+      if (qty > avail) {
+        showToast(`Only ${avail} available for "${item.name}"!`, 'error');
+        renderEditBillItems();
+        return;
+      }
+      item.qty = qty;
+      item.subtotal = item.qty * item.unitPrice;
+      renderEditBillItems();
+    }
+
+    function removeEditBillItem(index) {
+      editingBillItems.splice(index, 1);
+      renderEditBillItems();
+    }
+
+    function renderEditBillItems() {
+      const tbody = document.getElementById('eb-items-tbody');
+      if (editingBillItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-sm">No medicines in this bill. Add at least one item before saving.</td></tr>`;
+      } else {
+        tbody.innerHTML = editingBillItems.map((item, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3">
+              <p class="font-semibold text-slate-900">${escapeHtml(item.name)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(item.company || 'General')}</p>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center justify-center gap-1">
+                <button type="button" onclick="updateEditBillItemQty(${idx}, ${item.qty - 1})" class="w-6 h-6 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs leading-none">&minus;</button>
+                <input type="number" min="1" value="${item.qty}" onchange="updateEditBillItemQty(${idx}, this.value)" class="w-14 px-1 py-1 rounded-lg border border-slate-300 text-center text-xs font-bold outline-none focus:border-brand-500" />
+                <button type="button" onclick="updateEditBillItemQty(${idx}, ${item.qty + 1})" class="w-6 h-6 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs leading-none">+</button>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-right text-slate-600">Rs. ${parseFloat(item.unitPrice).toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-900">Rs. ${parseFloat(item.subtotal).toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" onclick="removeEditBillItem(${idx})" class="text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg text-xs font-bold transition">&times;</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+      renderEditBillTotals();
+    }
+
+    function renderEditBillTotals() {
+      const subtotal = editingBillItems.reduce((sum, i) => sum + (parseFloat(i.subtotal) || 0), 0);
+      const discount = Math.max(0, parseFloat(document.getElementById('eb-discount').value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+      document.getElementById('eb-subtotal').textContent = `Rs. ${subtotal.toFixed(2)}`;
+      document.getElementById('eb-grand-total').textContent = `Rs. ${grandTotal.toFixed(2)}`;
+    }
+
+    function saveEditedBill() {
+      if (!editingSaleId) return;
+      if (editingBillItems.length === 0) {
+        showToast('A bill must have at least one medicine.', 'error');
+        return;
+      }
+
+      const sale = salesHistory.find(s => s.id === editingSaleId);
+      if (!sale) return;
+
+      for (const item of editingBillItems) {
+        const invMed = inventory.find(m => m.id === item.medId);
+        if (!invMed) continue;
+        const avail = getAvailableStockForEdit(item.medId);
+        if (item.qty > avail) {
+          showToast(`Insufficient stock for "${item.name}" (max ${avail}).`, 'error');
+          return;
+        }
+      }
+
+      Object.keys(editingBillOrigQtyMap).forEach(medId => {
+        const invMed = inventory.find(m => m.id === medId);
+        if (invMed) {
+          invMed.qty = (parseInt(invMed.qty, 10) || 0) + editingBillOrigQtyMap[medId];
+        }
+      });
+
+      editingBillItems.forEach(item => {
+        const invMed = inventory.find(m => m.id === item.medId);
+        if (invMed) {
+          invMed.qty = Math.max(0, (parseInt(invMed.qty, 10) || 0) - (parseInt(item.qty, 10) || 0));
+        }
+      });
+
+      const subtotal = editingBillItems.reduce((sum, i) => sum + (parseFloat(i.subtotal) || 0), 0);
+      const discount = Math.max(0, parseFloat(document.getElementById('eb-discount').value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+      const totalCost = editingBillItems.reduce((sum, i) => sum + ((parseFloat(i.purchasePrice) || 0) * (parseInt(i.qty, 10) || 0)), 0);
+      const totalProfit = grandTotal - totalCost;
+
+      sale.items = JSON.parse(JSON.stringify(editingBillItems));
+      sale.subtotal = subtotal;
+      sale.discount = discount;
+      sale.grandTotal = grandTotal;
+      sale.totalCost = totalCost;
+      sale.totalProfit = totalProfit;
+
+      saveInventory();
+      saveSales();
+      const invNo = sale.invoiceNo;
+      closeEditBillModal();
+      refreshAllViews();
+      showToast(`Bill ${invNo} updated & stock adjusted!`);
     }
 
     // ==========================================
-    // 7. SECURITY PIN MODAL (111)
+    // 7. PROFIT TAB (All Time, Specific Date, Monthly, Yearly)
     // ==========================================
-    function requestPinUnlock(action) {
-      if (action === 'profit' && isProfitUnlocked) {
-        isProfitUnlocked = false;
-        renderDashboard();
-        showToast('Profit hidden', 'info');
+    function onProfitFilterModeChange() {
+      const mode = document.getElementById('profit-filter-mode').value;
+      const dateEl = document.getElementById('profit-filter-date');
+      const monthEl = document.getElementById('profit-filter-month');
+      const yearEl = document.getElementById('profit-filter-year');
+
+      dateEl.classList.toggle('hidden', mode !== 'date');
+      monthEl.classList.toggle('hidden', mode !== 'month');
+      yearEl.classList.toggle('hidden', mode !== 'year');
+
+      const now = new Date();
+      if (mode === 'date' && !dateEl.value) {
+        dateEl.value = now.toISOString().slice(0, 10);
+      } else if (mode === 'month' && !monthEl.value) {
+        monthEl.value = now.toISOString().slice(0, 7);
+      } else if (mode === 'year') {
+        populateProfitYears();
+      }
+      renderProfit();
+    }
+
+    function populateProfitYears() {
+      const yearEl = document.getElementById('profit-filter-year');
+      const currentYear = new Date().getFullYear();
+      const years = new Set([currentYear]);
+      salesHistory.forEach(s => {
+        const y = new Date(s.timestamp).getFullYear();
+        if (!isNaN(y)) years.add(y);
+      });
+      const prev = yearEl.value;
+      yearEl.innerHTML = Array.from(years).sort((a, b) => b - a)
+        .map(y => `<option value="${y}">${y}</option>`).join('');
+      if (prev && years.has(parseInt(prev, 10))) yearEl.value = prev;
+    }
+
+    function resetProfitFilter() {
+      document.getElementById('profit-filter-mode').value = 'all';
+      onProfitFilterModeChange();
+    }
+
+    function toYMD(isoStr) {
+      const d = new Date(isoStr);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function renderProfit() {
+      const mode = document.getElementById('profit-filter-mode')?.value || 'all';
+      const filterDate = document.getElementById('profit-filter-date')?.value || '';
+      const filterMonth = document.getElementById('profit-filter-month')?.value || '';
+      const filterYear = document.getElementById('profit-filter-year')?.value || '';
+
+      let filtered = salesHistory;
+      let periodLabel = 'All Time';
+      let tableTitle = 'Day-Wise Sales & Profit Breakdown';
+
+      if (mode === 'date' && filterDate) {
+        filtered = salesHistory.filter(s => toYMD(s.timestamp) === filterDate);
+        periodLabel = filterDate;
+        tableTitle = `Profit Summary for ${filterDate}`;
+      } else if (mode === 'month' && filterMonth) {
+        filtered = salesHistory.filter(s => toYMD(s.timestamp).slice(0, 7) === filterMonth);
+        periodLabel = filterMonth;
+        tableTitle = `Monthly Sales & Profit (${filterMonth})`;
+      } else if (mode === 'year' && filterYear) {
+        filtered = salesHistory.filter(s => toYMD(s.timestamp).slice(0, 4) === filterYear);
+        periodLabel = `Year ${filterYear}`;
+        tableTitle = `Yearly Breakdown by Month (${filterYear})`;
+      }
+
+      let totalSales = 0;
+      let totalCost = 0;
+      let totalProfit = 0;
+      const grouped = {};
+
+      filtered.forEach(s => {
+        const saleAmt = parseFloat(s.grandTotal) || 0;
+        const costAmt = getSaleCost(s);
+        const discAmt = parseFloat(s.discount) || 0;
+        const profitAmt = getSaleProfit(s);
+
+        totalSales += saleAmt;
+        totalCost += costAmt;
+        totalProfit += profitAmt;
+
+        const ymd = toYMD(s.timestamp);
+        const groupKey = mode === 'year' ? ymd.slice(0, 7) : ymd;
+
+        if (!grouped[groupKey]) {
+          grouped[groupKey] = { count: 0, sales: 0, cost: 0, discount: 0, profit: 0 };
+        }
+        grouped[groupKey].count += 1;
+        grouped[groupKey].sales += saleAmt;
+        grouped[groupKey].cost += costAmt;
+        grouped[groupKey].discount += discAmt;
+        grouped[groupKey].profit += profitAmt;
+      });
+
+      document.getElementById('profit-total-sales').textContent = `Rs. ${totalSales.toFixed(2)}`;
+      document.getElementById('profit-total-cost').textContent = `Rs. ${totalCost.toFixed(2)}`;
+      document.getElementById('profit-net-profit').textContent = `Rs. ${totalProfit.toFixed(2)}`;
+      document.getElementById('profit-total-bills').textContent = filtered.length;
+      document.getElementById('profit-period-badge').textContent = periodLabel;
+      document.getElementById('profit-table-title').textContent = tableTitle;
+
+      const tbody = document.getElementById('profit-tbody');
+      const keys = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+
+      if (keys.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">No sales records found for the selected period.</td></tr>`;
         return;
       }
+
+      tbody.innerHTML = keys.map(k => {
+        const row = grouped[k];
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(k)}</td>
+            <td class="py-3 px-4 text-center text-slate-600">${row.count}</td>
+            <td class="py-3 px-4 text-right text-slate-800">Rs. ${row.sales.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right text-amber-600">Rs. ${row.cost.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right text-slate-500">Rs. ${row.discount.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-bold text-emerald-600">Rs. ${row.profit.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 8. SECURITY TAB (ONLY place to change passwords)
+    // ==========================================
+    function renderSecurityTab() {
+      const userEl = document.getElementById('sec-login-user');
+      const passEl = document.getElementById('sec-login-pass');
+      const container = document.getElementById('security-tabs-container');
+      if (!userEl || !passEl || !container) return;
+
+      userEl.value = securityConfig.loginUser;
+      passEl.value = securityConfig.loginPass;
+
+      container.innerHTML = LOCKABLE_TABS.map(tab => {
+        const isLocked = !!securityConfig.tabLocks[tab.id];
+        const pass = securityConfig.tabPasswords[tab.id] || '111';
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-800 text-sm">${escapeHtml(tab.label)}</span>
+              <label class="inline-flex items-center cursor-pointer gap-2">
+                <input type="checkbox" ${isLocked ? 'checked' : ''} onchange="toggleTabLock('${tab.id}', this.checked)" class="sr-only peer" />
+                <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:bg-brand-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                <span class="text-xs font-semibold ${isLocked ? 'text-brand-700' : 'text-slate-500'}">${isLocked ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input type="password" id="sec-pass-${tab.id}" value="${escapeHtml(pass)}" class="w-full px-3 py-2 pr-9 rounded-xl border border-slate-300 bg-white text-sm focus:border-brand-500 outline-none" />
+                <button type="button" onclick="togglePasswordVisibility('sec-pass-${tab.id}', this)" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-brand-600 transition" aria-label="Show or hide password">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </button>
+              </div>
+              <button onclick="saveTabPassword('${tab.id}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition whitespace-nowrap">Save</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveLoginCredentials() {
+      const user = document.getElementById('sec-login-user').value.trim();
+      const pass = document.getElementById('sec-login-pass').value;
+      if (!user || !pass) {
+        showToast('Username and password cannot be empty', 'error');
+        return;
+      }
+      securityConfig.loginUser = user;
+      securityConfig.loginPass = pass;
+      saveSecurityConfig();
+      showToast('Login credentials updated!');
+    }
+
+    function toggleTabLock(tabId, enabled) {
+      securityConfig.tabLocks[tabId] = enabled;
+      saveSecurityConfig();
+      renderSecurityTab();
+      renderDashboard();
+      const tab = LOCKABLE_TABS.find(t => t.id === tabId);
+      showToast(`${tab ? tab.label : tabId} lock turned ${enabled ? 'ON' : 'OFF'}`);
+    }
+
+    function saveTabPassword(tabId) {
+      const input = document.getElementById(`sec-pass-${tabId}`);
+      const newPass = input ? input.value : '';
+      if (!newPass) {
+        showToast('Password cannot be empty', 'error');
+        return;
+      }
+      securityConfig.tabPasswords[tabId] = newPass;
+      saveSecurityConfig();
+      const tab = LOCKABLE_TABS.find(t => t.id === tabId);
+      showToast(`${tab ? tab.label : tabId} password saved!`);
+    }
+
+    // ==========================================
+    // PIN UNLOCK MODAL
+    // ==========================================
+    function requestPinUnlock(action) {
       pendingPinAction = action;
-      const titleMap = {
-        'stock-in': 'Stock In Password',
-        'inventory': 'Inventory Password',
-        'profit': 'Profit Password'
-      };
-      document.getElementById('pin-modal-title').textContent = titleMap[action] || 'Enter Password';
-      document.getElementById('pin-input').value = '';
+      const tabKey = action === 'dashboard-profit' ? 'profit' : action;
+      const tab = LOCKABLE_TABS.find(t => t.id === tabKey);
+      document.getElementById('pin-modal-title').textContent = `${tab ? tab.label : 'Tab'} Password`;
+      const input = document.getElementById('pin-input');
+      input.type = 'password';
+      input.value = '';
       document.getElementById('pin-error').classList.add('hidden');
       document.getElementById('pin-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('pin-input').focus(), 50);
+      setTimeout(() => input.focus(), 50);
     }
 
     function closePinModal() {
@@ -2509,15 +2903,18 @@
 
     function submitPinModal(e) {
       e.preventDefault();
-      const val = document.getElementById('pin-input').value.trim();
-      if (val === ADMIN_PIN) {
-        const action = pendingPinAction;
+      const val = document.getElementById('pin-input').value;
+      const action = pendingPinAction;
+      const tabKey = action === 'dashboard-profit' ? 'profit' : action;
+      const expected = securityConfig.tabPasswords[tabKey] || '111';
+
+      if (val === expected) {
         closePinModal();
-        if (action === 'profit') {
+        if (action === 'dashboard-profit') {
           isProfitUnlocked = true;
           renderDashboard();
-          showToast('Today\'s Profit unlocked!');
-        } else if (action === 'stock-in' || action === 'inventory') {
+          showToast("Today's Profit unlocked!");
+        } else if (action) {
           switchTab(action, true);
         }
       } else {
@@ -2525,6 +2922,17 @@
         document.getElementById('pin-input').value = '';
         document.getElementById('pin-input').focus();
       }
+    }
+
+    // Utility to prevent XSS
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return text.toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
   </script>
 </body>
